@@ -1,0 +1,958 @@
+\documentclass{article}
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{bm}
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+\usepackage{ifthen}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{aliascnt}
+\usepackage{algorithm}
+% \usepackage{algorithmic}
+\usepackage[noend]{algpseudocode}
+\usepackage{appendix}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{natbib}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage{cleveref}
+\usepackage{adjustbox}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{xspace}
+\usepackage{pifont}
+\usepackage{circledtext}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{soul}
+\sethlcolor{lightgray!25}
+\let\st\relax
+\newcommand{\grayhl}[1]{\hl{#1}}
+\mdfdefinestyle{takeaway}{% 
+    middlelinecolor =   none,
+    middlelinewidth =   1pt,
+    backgroundcolor =   teal!10,
+    roundcorner     =   5pt,
+}
+\usepackage{subcaption} % in preamble
+% \newcommand{\takeaway}[1]{\textbf{\textcolor{teal}{Take-away #1.}}}
+
+
+\usepackage{minitoc}
+\renewcommand{\beforeparttoc}{} % default is \cleardoublepage
+\renewcommand{\afterparttoc}{}  % default is \cleardoublepage
+\renewcommand{\thispageparttocstyle}{\thispagestyle{plain}} % optional
+\renewcommand\thepart{}
+\renewcommand\partname{}
+
+
+\let\Tr\relax
+\let\argmax\relax
+\let\argmin\relax
+\let\ceil\relax
+\let\floor\relax
+\let\eg\relax
+\let\ie\relax
+
+\input{defns}
+
+\DeclareMathOperator{\Tr}{\text{\rm{Tr}}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+
+\newtheoremstyle{normaltheorem}
+  {3pt}   % space above
+  {3pt}   % space below
+  {\upshape} % body font: normal/upright
+  {}      % indent amount
+  {\bfseries} % theorem head font
+  {.}     % punctuation after theorem head
+  {.5em}  % space after theorem head
+  {}      % theorem head spec
+  
+\theoremstyle{normaltheorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{lemma}{lemma}{lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+
+
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+
+\newaliascnt{corr}{theorem}
+\newtheorem{corr}[corr]{Corollary}
+\aliascntresetthe{corr}
+\crefname{corr}{corollary}{corollaries}
+\Crefname{corr}{Corollary}{Corollaries}
+
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{remark}{remark}{remarks}
+\Crefname{remark}{Remark}{Remarks}
+
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\crefname{definition}{definition}{definitions}
+\Crefname{definition}{Definition}{Definitions}
+
+\newaliascnt{example}{theorem}
+\newtheorem{example}[example]{Example}
+\aliascntresetthe{example}
+\crefname{example}{example}{examples}
+\Crefname{example}{Example}{Examples}
+
+
+\newtheorem{assumption}{Assumption}
+\crefname{assumption}{assumption}{assumptions}
+\Crefname{assumption}{Assumption}{Assumptions}
+\newtheorem{proof_step}{Step}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\newcommand{\A}{{\mathsf{A}}}
+\newcommand{\B}{{\mathsf{B}}}
+\newcommand{\mf}{{\mathsf{f}}}
+\newcommand{\Leb}{{\texttt{Leb}}}
+\newcommand{\SQG}{{\texttt{SQ-G}}}
+
+\newcommand{\D}{{\mathsf{D}}}
+
+
+\newcommand{\tw}{{\tilde{\textbf{w}}}}
+
+\newcommand{\tW}{{\tilde{\textbf{W}}}}
+\renewcommand{\labelenumii}{\Roman{enumii}}
+\newcommand{\zebang}[1]{\todo[inline]{\textbf{Zebang: }#1}}
+\newcommand{\saeed}[1]{\todo[inline]{\textbf{Saeed: }#1}}
+\newcommand{\highlight}[1]{\textcolor{blue}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+
+\newcommand{\optimalsetlower}{\mathcal{S}}
+\newcommand{\SQR}{\texttt{SQ}}
+\newcommand{\SQL}{\texttt{SQ-L}}
+\newcommand{\LSQ}{\texttt{LSQ-G}}
+\newcommand{\SQ}{\texttt{SQ-G}}
+\newcommand{\CR}{\texttt{RSQ-G}}
+\newcommand{\RCR}{\texttt{SQ-U}}
+\newcommand{\GR}{\texttt{GR}}
+\newcommand{\IBRuniform}{\texttt{IBR-uniform}}
+\newcommand{\IBRgibbs}{\texttt{IBR-gibbs}}
+\newcommand{\hyperobjective}{F}
+\newcommand{\hyperobjapprox}{\tilde F_{\CR}}
+\newcommand{\CVaR}{\text{SQ}}
+\newcommand{\RSQ}{\text{RSQ}}
+\newcommand{\RSQU}{\texttt{RSQ}}
+\newcommand{\CSQ}{\texttt{CSQ-G}}
+\newcommand{\VaR}{\text{Q}}
+\newcommand{\CVaRsmooth}{\CVaR^\gamma_{1-\delta}}
+\newcommand{\CVaRpsi}{\psi_{\delta}}
+\newcommand{\CVaRphi}{\phi_{\lambda, \delta}}
+\newcommand{\uniform}{\text{uniform}}
+\newcommand{\gibbs}{\mu}
+\newcommand{\FW}{\mathsf{FW}}
+\newcommand{\gibbstheta}{\gibbs_\theta^\lambda}
+\newcommand{\poly}{\text{poly}}
+\newcommand{\ud}{\mathrm{d}}
+\newcommand{\PLcirc}{\texttt{P\L$^\circ$}}
+\newcommand{\phivar}{\phi_{\lambda,\delta}}
+\newcommand{\psivar}{\psi_{\lambda,\delta}^{\gamma,\zeta}}
+\newcommand{\dimk}{\texttt{k}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\grad}{\nabla}
+\renewcommand{\d}{\mathrm{d}}
+
+\newcommand{\BoN}{\texttt{BoN}\xspace}
+\newcommand{\holder}{{H\"older}}
+\newcommand{\softmax}{\operatorname{softmax}}
+
+\newcommand{\selectedminimizerset}{{\texttt{O}}}
+\newcommand{\selectedminimizersingleton}{{\texttt{O}}}
+\newcommand{\minimaselection}{{minima-selection}\xspace}
+\newcommand{\HGMS}{}
+\title{Select-then-differentiate: Solving Bilevel Optimization with Manifold Lower-level Solution Sets
+}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+
+\doparttoc
+\faketableofcontents
+\maketitle
+
+\begin{abstract}
+We study optimistic bilevel optimization when the lower-level problem has a non-isolated manifold of minimizers. In this setting, the hyper-objective may be non-differentiable because the upper-level criterion must choose among multiple lower-level solutions. Under a local Polyak--{\L}ojasiewicz (P{\L}) condition, we show that differentiability does not require the lower-level solution set to be a singleton: uniqueness of the optimistic selection is sufficient. This yields an explicit pseudoinverse-based hyper-gradient formula extending the classical singleton-minimizer result. We further characterize the regularity of the hyper-objective: non-degeneracy of the selected minimizer along the solution manifold yields local smoothness, while failure of uniqueness can create many non-differentiable points and failure of non-degeneracy can destroy all positive H\"older regularity of the hyper-gradient. {\color{blue}Motivated by this theory, we propose HG-MS, a select-then-differentiate method combining explicit optimistic selection with efficient pseudoinverse-based hyper-gradient computation. We show that HG-MS converges to a stationary point of the optimistic objective when the selected lower-level candidates and pseudoinverse hyper-gradient estimates are sufficiently accurate, and we show that the selection error scales with the intrinsic dimension of the lower-level solution manifold.} Empirically, matched-budget LLM source-reweighting experiments show strong mathematical-reasoning performance, with HG-MS obtaining the best GSM8K/MATH scores across the tested backbones, and competitive or best MT-Bench instruction-following results.
+% , while MNIST hyper-cleaning and imbalanced-loss tuning support the stability benefits of explicit minima selection.
+\end{abstract}
+
+
+
+
+\section{Introduction}\label{sec:intro}
+Many modern machine learning tasks involve an upper objective that evaluates the outcome of an inner training procedure. Such tasks can be formulated as bilevel optimization. Canonical examples include hyperparameter optimization and meta-learning \citep{feurer2019hyperparameter,liu2021investigating,bertinetto2018meta,finn2017maml}, differentiable neural architecture search \citep{liu2019darts}, bilevel formulations in reinforcement learning \citep{hong2023two}, and more recently,  bilevel formulations for LLM data reweighting, safe fine-tuning, and preference alignment \citep{pan2025scalebio,shen2025seal,jian2025spo}.
+The progress in aforementioned applications has been driven by the ability to compute
+\emph{hyper-gradients}, which allows us to directly optimize the hyper-objective.
+
+
+A standard assumption underlying much of the literature is that the lower-level problem has a \emph{unique} minimizer. In this singleton regime, the lower-level solution map is single-valued, and implicit differentiation yields a tractable hyper-gradient formula \citep{pedregosa2016hypergrad,franceschi2017forward,lorraine2020optimizing,huang2024optimal,liu2022bome,kwon2023penalty}. However, this assumption is often violated in the nonconvex and overparameterized settings that dominate modern applications. Neural-network training objectives admit many global minimizers, which often are not isolated points but rather come from connected sets with manifold structure \citep{draxler2018essentially,garipov2018loss,nguyen2019connected}. In such regimes, the lower-level solution map is set-valued, and the hyper-objective critically depends on lower-level \textit{minima selection}.
+For instance, in recent LLM data reweighting formulations \citep{pan2025scalebio,shen2025seal}, the lower-level objective is typically the training loss, while the upper-level objective is evaluated on a validation set. Distinct lower-level minimizers can therefore attain nearly identical training loss but result in very different validation performance. This makes \emph{optimistic bilevel optimization} a natural formulation: among all lower-level minimizers, select the one that is best for the upper level.
+
+
+
+ In this paper, we focus on the optimistic bilevel optimization problem  
+ % \citep{dempe2007new,ye1997exact}
+\begin{equation}\label{eq:intro_blo}
+\min_{\theta \in \Theta}\ F(\theta)
+\qquad\text{where}\qquad
+F(\theta):=\min_{x\in\calS(\theta)} f(\theta,x),
+\qquad
+\calS(\theta):=\arg\min_{x\in\R^d} g(\theta,x),
+\end{equation}
+with compact convex $\Theta \subseteq \R^m$. We refer to the inner optimization over $\calS(\theta)$ as \emph{minima selection}, and define the set of optimistic minimizers by $\selectedminimizerset(\theta) := \arg\min_{x\in\calS(\theta)} f(\theta,x)$.
+In particular, when $\selectedminimizerset(\theta)$ is a singleton, we denote the unique optimistic selection as $x^\star(\theta)$.
+ % and call any point \(x^\star(\theta)\in\arg\min_{x\in\calS(\theta)} f(\theta,x)\) a selected optimistic minimizer.
+ In general, without additional structure, $F$ need not be continuous; let alone differentiable~\citep{dontchev2009implicit,arbel2022non}. 
+
+ 
+
+
+\paragraph{Why existing theory is insufficient.} Most existing hyper-gradient analyses establish differentiability of the hyper-objective only when the lower-level solution set is a \emph{singleton}, \(\calS(\theta)=\{x^\star(\theta)\}\) (so minima selection is trivial), and when the lower-level loss \(g(\theta,\cdot)\) satisfies {locally quadratic growth} around \(x^\star(\theta)\) \citep{pedregosa2016hypergrad,franceschi2017forward,lorraine2020optimizing,huang2024optimal,liu2022bome,kwon2023penalty} (see Appendix~\ref{append:penalty-diff} for details). Recent extensions go beyond the singleton-minimizer setting \citep{xiao2023generalized,shen2025penalty}, but require \(g\) to be \emph{convex} in the lower-level variable \(x\), a strong and often impractical assumption. In overparameterized models, \(\calS(\theta)\) is typically neither singleton nor convex; consequently, existing results leave open whether the optimistic hyper-objective \(F\) is differentiable, and hence whether its hyper-gradient is well defined.
+
+
+
+
+
+
+
+
+\paragraph{Our starting point: manifold-structured lower-level minimizers.} 
+Motivated by the loss landscapes of overparameterized deep networks \citep{venturi2018spurious,liu2022loss}, we assume  the lower-level loss \(g\) satisfies the local \(\PLcirc\) condition of \citep{gong2024poincare} with respect to the lower-level variable \(x\). This assumption implies a structured non-singleton regime: the lower-level solution set \(S(\theta)\) is an \emph{embedded submanifold} of \(\mathbb{R}^d\), and existing results further imply that the optimistic hyper-objective \(F\) is Lipschitz continuous \citep{masiha2025superquantile}. But Lipschitz continuity alone is not enough to justify hyper-gradient methods \citep{chen2023bilevel}.
+This leads to the main technical question of the paper: \grayhl{When the lower-level problem admits a manifold of minimizers, what additional conditions are needed to make the optimistic hyper-objective differentiable or smooth, and hence a good candidate for hyper-gradient optimization?}
+ % We emphasize, however, that this provides only a baseline regularity guarantee. Since our goal is to understand when hyper-gradient methods are justified, the central question is:
+
+
+\paragraph{Main insight: uniqueness of the optimistic selection suffices.}
+The main source of nonsmoothness is the instability of the minima selection. When $\selectedminimizerset(\theta)$ contains multiple points, small perturbations of $\theta$ can change which minimizer is selected, making $F$ non-differentiable even if the map $\theta\mapsto\calS(\theta)$ varies smoothly. Thus, uniqueness of the optimistic selection is the key regularity condition.
+Under the local \PLcirc\ condition, we show that if $\selectedminimizerset(\theta)=\{x^\star(\theta)\}$, then $F$ is continuously differentiable, even when $\calS(\theta)$ is non-singleton and non-convex. The resulting hyper-gradient admits an explicit pseudoinverse-based formula that strictly generalizes the classical singleton-minimizer formula.
+\begin{theorem*}[Regularity; Informal]\label{thm:diff_F}
+    Suppose that $g$ satisfies the local \(\PLcirc\) condition (see \Cref{ass:plcirc}).
+    \begin{itemize}[leftmargin=*]
+        \item If the optimistic minimizer is unique, i.e., $\selectedminimizerset(\theta)=\{x^\star(\theta)\}$, $F$ is continuously differentiable, and
+        \begin{align}\label{eq:hg_formula}
+            \nabla F(\theta)
+            =
+            \nabla_{\theta}f(\theta,x^\star)
+            -
+            \nabla^{2}_{\theta x}g(\theta,x^\star)
+            \big[\nabla^{2}_{xx}g(\theta,x^\star)\big]^{\dagger}
+            \nabla_{x}f(\theta,x^\star),
+        \end{align}
+        where we suppress the dependence of $x^\star$ on $\theta$. 
+        Use $\mathbf{N}_\theta \in \mathbb{R}^{d\times(d-\dimk)}$ to denote an orthogonal basis for the normal space of $\calS(\theta)$ at $x^\star(\theta)$.
+        As we will discuss in \Cref{remark_pseudoinverse}, we have the equivalence $\big[\nabla^{2}_{xx}g(\theta,x^\star)\big]^{\dagger}
+        =
+        \mathbf{N}_\theta
+        \big[
+        \mathbf{N}_\theta^\top
+        \nabla^{2}_{xx}g(\theta,x^\star)
+        \mathbf{N}_\theta
+        \big]^{-1}
+        \mathbf{N}_\theta^\top$.
+        % See \Cref{remark_pseudoinverse}.
+
+        \item If, in addition, $x^\star(\theta)$ is non-degenerate (see \Cref{def:degenerate-optimistic}), then $\nabla\hyperobjective$ is Lipschitz continuous.
+    \end{itemize}
+\end{theorem*}
+
+The uniqueness condition is \emph{strictly weaker} than the standard singleton lower-level solution assumption. We further show that our conditions are nearly necessary: if $\selectedminimizerset(\theta)$ is not a singleton, then $F$ can be non-differentiable at \emph{infinitely many} points in an \emph{arbitrarily small} neighborhood; even under unique selection, if $x^\star$ is degenerate, then $\nabla\hyperobjective$ can fail to be $\alpha$-\holder\ continuous for \emph{any} $\alpha>0$. Together, these results give a sharp regularity picture for optimistic bilevel optimization in the manifold regime.
+
+
+
+
+
+
+
+
+
+	% When $\calS(\theta)$ is not a singleton, \eqref{eq:intro_blo} contains a nontrivial \emph{minima selection} step:
+	% among all lower-level minimizers, we select the ones that are best for the upper level.
+	% This selection is not merely a modeling detail: the reduced objective is defined through a selected minimizer branch,
+	% namely $F(\theta)=f(\theta,x^\star(\theta))$.
+	% When $\calS(\theta)$ contains multiple candidates, differentiating through different inner-solver outputs
+	% $x_1,x_2\in\calS(\theta)$ can yield different hyper-gradients, since both the evaluation point and the implicit
+	% sensitivity of the selected minimizer to $\theta$ generally depend on which minimizer is selected.
+	% In practice, standard hyper-gradient methods implicitly select a minimizer through the dynamics of the inner optimizer
+	% (initialization, noise, stopping rule), so the upper-level trajectory can follow different branches depending on this choice
+	% \citep{arbel2022non}.
+
+
+
+
+
+
+
+
+\paragraph{Algorithmic consequence: select, then differentiate.}
+Our regularity theory suggests a simple, practical algorithmic principle for bilevel optimization in the regime when the lower-level solution set exhibits manifold structure and the minima selection yields a unique minimizer:  one should first \emph{select} the optimistic minimizer, and only then \emph{differentiate}.
+
+{\color{blue}
+To this end, we propose \emph{Hyper-Gradient with Minima-Selection} (\textsc{HG-MS}); see \Cref{alg:hg-minsel-lmc}.
+HG-MS is a select-then-differentiate template. At each outer iteration, it generates \(N\) lower-level candidate points and then uses a \emph{Best-of-\(N\)} (\BoN) rule to select the candidate with the smallest upper-level value \(f(\theta,\cdot)\) as a proxy for the optimistic minimizer \(x^\star(\theta)\). For the convergence analysis, we instantiate the candidate generator using finite-step Unadjusted Langevin Algorithm (ULA)  targeting the Gibbs measure
+\(\gibbstheta(\mathrm{d}x)\propto \exp(-g(\theta,x)/\lambda)\,\mathrm{d}x\).
+As \(\lambda\downarrow0\), this Gibbs measure concentrates near \(\calS(\theta)\); the selected point is denoted by \(\hat{x}_N^\lambda(\theta)\). HG-MS then computes a stabilized approximation of the pseudoinverse hyper-gradient in \eqref{eq:hg_formula} at the selected point and uses the resulting vector to update \(\theta\).
+}
+
+
+
+    
+{\color{blue}
+We analyze this Langevin-based instantiation as an inexact projected-gradient method applied to the optimistic hyper-objective \(F\). The hyper-gradient error separates into sampling error from finite-step approximation of the Gibbs law, finite-\(N\) minima-selection error, and approximation error in the pseudoinverse computation in \eqref{eq:hg_formula}. In particular, the hard-selection component satisfies, uniformly over \(\theta\in\Theta\), $\mathbb{E}\big[\|x^\star(\theta)-\hat{x}_N^\lambda(\theta)\|^2\big]
+=
+\mathcal{O}\left(N^{-1/\dimk}+\lambda^{1/2}+\text{sampler error}\right),$
+where \(\dimk\) is the common dimension of the lower-level solution manifolds \(\{\calS(\theta)\}_{\theta\in\Theta}\). Thus the finite-candidate selection term depends on the intrinsic dimension of \(\calS(\theta)\), not on the ambient dimension \(d\). Combining this selection estimate with the inexact-gradient analysis gives a stationarity guarantee for \(F\) whenever the sampling, selection, and linear-solve errors are driven sufficiently small. \Cref{sec:theory} states the resulting conservative polynomial oracle bound, with the explicit parameter balancing deferred to Appendix~\ref{append:param-tuning}.
+}
+
+{\color{blue}
+\paragraph{Empirical evidence.}
+We evaluate HG-MS primarily on LLM source-reweighting tasks and two MNIST bilevel benchmarks. In the experiments, HG-MS uses finite-budget lower-level optimizer branches as an alternative candidate generator, while keeping the same select-then-differentiate hyper-gradient update. The LLM experiments are the main practical testbed: under matched LoRA fine-tuning budgets, HG-MS attains the best GSM8K/MATH scores across the Llama-3-8B, Qwen-2-7B, Gemma-2-9B, and Qwen2.5-32B math settings, and is competitive or best on MT-Bench instruction following. In two-source GPT-2 data-composition experiments it improves final test loss over all baselines; MNIST hyper-cleaning \citep{ren2018reweight} and imbalanced-loss tuning provide multi-seed evidence that explicit selection improves upper-level optimization and test performance.
+}
+
+Due to space constraints, we defer a more detailed comparison with related work to Appendix~\ref{sec:related_work}.
+
+\paragraph{Contributions.} In summary, we make three contributions:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Differentiability of the hyper-objective under manifold-structured lower-level minimizers.}
+We characterize when the optimistic hyper-objective is differentiable (and smooth) in the regime where the lower-level problem has a manifold of minimizers, showing that unique optimistic selection (and non-degeneracy) is  the key condition.
+
+{\color{blue}
+\item \textbf{Select-then-differentiate: Hyper-Gradient method with Minima Selection.}
+We propose \textsc{HG-MS}, a select-then-differentiate template that combines explicit \BoN minima selection with approximate pseudoinverse-based hyper-gradient computation. For the analyzed instantiation, lower-level candidates are generated by finite-step ULA chains targeting the Gibbs measure associated with \(g(\theta,\cdot)\). We show that the hyper-gradient error is controlled by three quantities: the finite-step ULA approximation error to the Gibbs law, the finite-candidate approximation error to the optimistic minimizer, and the residual of the pseudoinverse linear solve. The finite-candidate selection error scales with the intrinsic dimension of the lower-level solution manifold.
+}
+
+\item \textbf{{Empirical support for the select-then-differentiate principle.}}
+We instantiate HG-MS in LLM source-reweighting tasks, where explicit minima selection changes the learned source mixtures and improves matched-budget downstream performance in several mathematical-reasoning and instruction-following settings. Complementary MNIST hyper-cleaning and imbalanced-loss tuning experiments provide multi-seed evidence that the same select-then-differentiate principle improves optimization stability and test performance relative to standard hyper-gradient and penalty/alternating baselines.
+\end{itemize}
+\paragraph{Notations}
+For any nonempty closed convex set \(C\subset\R^m\), we write $\mathrm{Proj}_{C}(u) :=\arg\min_{v\in C}\|v-u\|$.
+For any embedded \(\mathcal{C}^{2}\) submanifold \(\mathcal{M}\subset\R^{d}\) and \(x\in\mathcal{M}\), we write
+\(\calT_{x}\mathcal{M}\) and \(\calN_{x}\mathcal{M}\) for the tangent and normal spaces, and
+\(P_{\calT_x\mathcal{M}}\), \(P_{\calN_x\mathcal{M}}\) for the corresponding orthogonal projectors.
+When \(\mathcal{M}=\calS(\theta)\), we abbreviate \(\calT_x^\theta := \calT_x\calS(\theta)\) and \(\calN_x^\theta := \calN_x\calS(\theta)\).
+For probability measures \(\nu\) and \(\mu\), we write \(R_2(\nu\|\mu)\) for the order-$2$ R\'enyi divergence.
+% , i.e.\ \(R_2(\nu\|\mu):=\log \int \bigl(\frac{\mathrm d\nu}{\mathrm d\mu}\bigr)^2 \,\mathrm d\mu\) when \(\nu\ll\mu\), and \(R_2(\nu\|\mu):=+\infty\) otherwise.}
+Additional notations are collected in \Cref{append:notation-guide}.
+
+\section{Local PL Condition and the Manifold Solution Set}\label{sec:prelim}
+We now describe the \(\PLcirc\) condition introduced by \citet{gong2024poincare}, which is our central structural assumption.
+Besides the standard {local} Polyak--{\L}ojasiewicz (P\L) inequality around the local minimizers, the extra requirement in the \(\PLcirc\) condition ensures that all local minima are connected (hence are all global minima). 
+This supports efficient sampling-based approximations of the global optimal set\footnote{{If $\calS(\theta)$ has at least two connected components, then the mixing time of Langevin sampling of $\gibbstheta$ scales exponentially in $\lambda^{-1}$; see, e.g., \citet{menz2014poincare}.}}.
+
+\begin{definition}[Local P\L]\label{def_local_PL}
+Let \(\mathcal{M}\) be the collection of all local minima of \(g\in\mathcal{C}^{1}(\R^{d},\R)\).
+We say that \(g\) is \emph{locally P\L} if there exists \(\mu>0\) such that for any connected component
+\(\mathcal{M}'\subseteq \mathcal{M}\), there exists an open neighborhood \(\mathcal{N}(\mathcal{M}')\supset \mathcal{M}'\) satisfying
+\[
+g(x) - \min_{x' \in \mathcal{N}(\mathcal{M}')} g(x')
+\;\leq\;
+(2\mu)^{-1}\,\|\nabla g(x)\|^{2},
+\, \forall x \in \mathcal{N}(\mathcal{M}').
+\]
+\end{definition}
+
+\begin{definition}[\(\PLcirc\) condition]\label{def_mu_PL_assum}
+A function \(g:\R^d\to\R\) satisfies the \(\PLcirc\) condition if: (1) \(g\in\mathcal{C}^{2}\) is locally P\L, and \(g\in\mathcal{C}^{4}\) on every neighborhood \(\mathcal{N}(\mathcal{M}')\); (2) Let \(\mathcal{N}(\mathcal{M}) := \cup_{\mathcal{M}'}\mathcal{N}(\mathcal{M}')\). For any \(x\in \R^{d}\setminus \mathcal{N}(\mathcal{M})\), if \(\nabla g(x)=0\), then \(\nabla^{2}g(x)\prec 0\); (3) The collection of all local minima \(\mathcal{M}\) is contained in a compact set $\mathcal{V}$.
+\end{definition}
+
+We impose \(\PLcirc\) uniformly over the parameter \(\theta\) in the lower-level problem.
+\begin{tcolorbox}[colback=gray!20, colframe=gray!50, boxrule=0pt, arc=0mm, left=0mm, right=0mm, top=0mm, bottom=0mm]
+\begin{assumption}[Lower-level \(\PLcirc\)]\label{ass:plcirc}
+There exists a constant \(\mu>0\) and a compact domain $\mathcal{V} \subseteq \mathbb{R}^d$, both independent of $\theta$, such that for every \(\theta\in\Theta\), the function \(g(\theta,\cdot)\) satisfies the \(\PLcirc\) condition.
+\end{assumption}
+\end{tcolorbox}
+
+\Cref{ass:plcirc} has both geometrical (manifold structure) and analytical (normal nondegeneracy) implications on the lower-level solution set $\calS(\theta)$, summarized as follows.
+
+
+
+
+
+
+\begin{proposition}[Characterizations of $\calS(\theta)$]\label{prop:geometry}
+Under \Cref{ass:plcirc}, the following hold for every \(\theta\in\Theta\):
+% \begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt,topsep=2pt]
+(i) \(\calS(\theta)\) is a connected compact \(\mathcal{C}^{2}\) embedded submanifold of \(\R^{d}\) without boundary
+\citep[Prop.~3, Cor.~1]{gong2024poincare}. In particular, all local minima of \(g(\theta,\cdot)\) are global minima.
+(ii) For any \(x\in\calS(\theta)\), the Hessian \(H(\theta,x):=\nabla_{xx}^{2} g(\theta,x)\) satisfies $\ker H(\theta,x) \;=\; \calT_x^\theta$ and $\langle v, H(\theta,x)v\rangle \;\ge\; c\,\|v\|^2$ for all $v\in \calN_x^\theta$
+	for some constant \(c>0\) that is uniform over \(\theta\in\Theta\) and \(x\in\calS(\theta)\) \citep[Cor.~2.17]{rebjock2024fast}.
+% \end{enumerate}
+Moreover, assuming $g\in \mathcal{C}^{3}$, there exists an integer \(\dimk\) such that
+\(
+\dim(\calS(\theta))=\dimk, \forall \theta\in\Theta
+\), \citep[Lem.~3.5]{masiha2025superquantile}.
+\end{proposition}
+\begin{remark}
+Under the lower-level local \PLcirc\ condition and mild regularity on $f$ and $g$, the hyper-objective function is Lipschitz continuous; see
+\citep[Lem.~3.2]{masiha2025superquantile}. 
+While this implies that $F$ is differentiable almost everywhere, it remains insufficient for our purpose.  
+\end{remark}
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Local Differentiability of the Hyper-objective}\label{sec:hyp_diff}
+Under the \PLcirc\ condition, we identify the \emph{worst-case} necessary conditions for the hyper-objective $\hyperobjective$ to be continuously differentiable and smooth, i.e. Lipschitz gradient.
+To preserve as much generality as possible, all assumptions are made only locally around a fixed point $\theta_0$; Consequently, all conclusions below are local, holding only in a neighborhood of $\theta_0$.
+All formal proofs for this section are given in Appendix~\ref{append_hyper_diff}.
+This section is structured as follows:
+\begin{itemize}[leftmargin=*]
+    \item Through the counterexample in \Cref{ex:kink}, we show that a tie in \minimaselection, i.e., a non-singleton set $\selectedminimizerset(\theta)$, can make $F$ non-differentiable, even if both $f$ and $g$ are $\mathcal{C}^\infty$.
+    \item We show in \Cref{thm:F-diff-unique} that the uniqueness of optimistic minimizer is sufficient to obtain $F\in\mathcal C^1$, together with the explicit hyper-gradient formula (\ref{eq:hg_formula}).
+    \item Through another counterexample, deferred to Appendix~\ref{append:unique-nonsmooth-example}, we show that the unique optimistic minimizer condition alone does not guarantee $\alpha$-\holder\ continuity of $\nabla F$ for any $\alpha>0$ (including Lipschitz continuity, which corresponds to $\alpha=1$).
+    % ?? being a singleton does not necessarily imply local Lipschitz continuity (actually \holder\ continuity with any prescribed index $\alpha$) of $\nabla F$.
+    \item We show that when enhancing the unique optimistic minimizer condition with the non-degeneracy condition (\Cref{def:degenerate-optimistic}), the selected minimizer admits a $\mathcal C^1$ local branch and $\nabla \hyperobjective$ is locally Lipschitz (see \Cref{thm_hyp_obj_diff}).
+\end{itemize}
+
+
+
+\textbf{Non-unique minima-selection can create kinks in the hyper-objective.}
+Even when $\calS(\theta)$ is a $\mathcal{C}^\infty$ connected manifold and varies smoothly with $\theta$, minimizing $f(\theta,x)$ over $\calS(\theta)$ can introduce kinks in $F$ whenever the optimistic minimizer is not unique.
+The example below shows that, in an \emph{arbitrarily small} neighborhood, $F$ may have \emph{infinitely} many non-differentiable points despite $f$, $g$, and $\calS(\theta)$ being $\mathcal{C}^\infty$; the singularities arise solely from switching among non-unique minimizers.
+
+
+
+	% 	\begin{figure*}[t]
+	% 	\centering
+	% 	\begin{subfigure}{0.43\linewidth}
+	% 		\centering
+	% 		\begin{tikzpicture}[scale=0.95, >=Stealth]
+	% 		\def\r{1.25}
+	% 		% Axes
+	% 		\draw[->] (-1.6,0) -- (1.6,0) node[right] {$x_1$};
+	% 		\draw[->] (0,-1.6) -- (0,1.6) node[above] {$x_2$};
+	% 		% Solution set
+	% 		\draw[thick, blue!60] (0,0) circle (\r);
+	% 		\node[blue!60] at (0,1.45) {$\calS(\theta)$};
+	% 		% Competing branches
+	% 		\filldraw[black] (\r,0) circle (1.6pt) node[below right] {$x^+(\theta)$};
+	% 		\filldraw[black] (-\r,0) circle (1.6pt) node[below left] {$x^-(\theta)$};
+	% 		% Selection rule
+	% 		\draw[green!50!black, ->, thick] (0.25,0.40) -- (\r,0);
+	% 		\node[green!50!black, align=left, font=\scriptsize] at (0.62,0.92) {$a(\theta)<0$\\ selects $x^+$};
+	% 		\draw[green!50!black, ->, thick] (-0.25,-0.40) -- (-\r,0);
+	% 		\node[green!50!black, align=right, font=\scriptsize] at (-0.62,-0.92) {$a(\theta)>0$\\ selects $x^-$};
+	% 	\end{tikzpicture}
+	% 	\caption{Two competing optimistic minimizers on $\calS(\theta)$.}
+	% \end{subfigure}
+	% 	\hfill
+	% 	\begin{subfigure}{0.5\linewidth}
+	% 		\centering
+	% 			\begin{tikzpicture}
+	% 					\begin{axis}[
+	% 						width=0.88\linewidth,
+	% 						height=4.2cm,
+	% 						xmin=0.1, xmax=0.35,
+	% 						declare function={
+	% 							r(\th)=sqrt(1+\th*\th);
+	% 							a(\th)=exp(-1/(\th*\th))*sin(deg(10/\th));
+	% 						},
+	% 						ymin=-4e-4, ymax=4e-4,
+	% 						xlabel={$\theta$},
+	% 						ylabel={value},
+	% 						tick label style={font=\scriptsize},
+	% 						label style={font=\scriptsize},
+	% 						legend style={font=\scriptsize, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east},
+	% 						samples=800,
+	% 						domain=0.1:0.35,
+	% 						grid=major,
+	% 						grid style={line width=.1pt, draw=gray!20},
+	% 						axis x line=middle,
+	% 						axis y line=left,
+	% 						ytick={-3e-4,-1.5e-4,0,1.5e-4,3e-4},
+	% 						scaled y ticks=false,
+	% 						yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=5},
+	% 					]
+	% 					% Branches: ±r(θ)a(θ), with a(θ)=e^{-1/\theta^2}\sin(10/\theta) (θ≠0), r(θ)=sqrt(1+θ^2).
+	% 					\addplot[gray!70, semithick] {r(x)*a(x)};
+	% 					\addlegendentry{$\;\;r(\theta)a(\theta)$}
+	% 					\addplot[gray!70, semithick, dashed] {-r(x)*a(x)};
+	% 					\addlegendentry{$-r(\theta)a(\theta)$}
+	% 					% Envelope: F(θ) = -r(θ)|a(θ)|.
+	% 						\addplot[blue!80!black, very thick] {-r(x)*abs(a(x) )};
+	% 						\addlegendentry{$F(\theta)$}
+	% 						% Tie points theta_k = 10/(k pi), k=10,11,... (accumulating at 0).
+	% 						\pgfplotsinvokeforeach{10,...,31}{
+	% 							\addplot[red!70!black, densely dashed, thin, opacity=0.5, forget plot]
+	% 								coordinates {({10/(#1*pi)},-4e-4) ({10/(#1*pi)},4e-4)};
+	% 							\addplot[red!70!black, only marks, mark=*, mark size=1.2pt, forget plot]
+	% 								coordinates {({10/(#1*pi)},0)};
+	% 						}
+	% 					\end{axis}
+	% 				\end{tikzpicture}
+	% 				\caption{Two branches and their envelope (kinks at ties $\theta_k=10/(k\pi)$, a countably infinite set accumulating at $0$, marked in red).}
+	% 			\end{subfigure}
+	% 		\caption{\textbf{Illustration of \Cref{ex:kink}.}
+	% 		Left: the lower-level minimizer set $\calS(\theta)$ is a smooth circle, but the optimistic solution switches between
+	% 	two competing endpoints depending on the sign of $a(\theta)$.
+	% 	Right: the optimistic hyper-objective $F(\theta)=-r(\theta)|a(\theta)|$ is the pointwise minimum of two smooth branches
+	% 	$\pm r(\theta)a(\theta)$. Kinks (nondifferentiability) occur at tie points $a(\theta)=0$ (marked in red).}
+	% 	\label{fig:ex-kink}
+	% \end{figure*}
+    \begin{figure*}[t]
+		\centering
+		\begin{subfigure}{0.43\linewidth}
+			\centering
+			\begin{tikzpicture}[scale=0.95, >=Stealth]
+			\def\r{1.25}
+			% Axes
+			\draw[->] (-1.6,0) -- (1.6,0) node[right] {$x_1$};
+			\draw[->] (0,-1.6) -- (0,1.6) node[above] {$x_2$};
+			% Solution set
+			\draw[thick, black] (0,0) circle (\r);
+			\node[black] at (0,1.45) {$\calS(\theta)$};
+			% Competing branches
+			\filldraw[blue!80!black] (\r,0) circle (1.8pt) node[below right] {$x^+(\theta)$};
+			\filldraw[red!80!black] (-\r,0) circle (1.8pt) node[below left] {$x^-(\theta)$};
+			% Selection rule
+			\draw[black, ->, thick] (0.25,0.40) -- (\r,0);
+			\node[black, align=left, font=\scriptsize, color=blue!80!black] at (0.62,0.92) {$a(\theta)<0$\\ selects $x^+$};
+			\draw[black, ->, thick] (-0.25,-0.40) -- (-\r,0);
+			\node[black, align=right, font=\scriptsize, color=red!80!black] at (-0.62,-0.92) {$a(\theta)>0$\\ selects $x^-$};
+		\end{tikzpicture}
+		\caption{Two competing optimistic minimizers.}
+	\end{subfigure}
+		\hfill
+		\begin{subfigure}{0.5\linewidth}
+			\centering
+				\begin{tikzpicture}
+						\begin{axis}[
+							width=0.88\linewidth,
+							height=4.2cm,
+							xmin=0.08, xmax=0.36,
+							declare function={
+								r(\th)=sqrt(1+\th*\th);
+								a(\th)=exp(-1/(\th*\th))*sin(deg(10/\th));
+							},
+							ymin=-3.2e-3, ymax=3.2e-3,
+							xlabel={$\theta$},
+							ylabel={value},
+							tick label style={font=\scriptsize},
+							label style={font=\scriptsize},
+							legend style={font=\tiny, draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+							samples=900,
+							domain=0.08:0.36,
+							grid=major,
+							grid style={line width=.1pt, draw=gray!20},
+							axis x line=middle,
+							axis y line=left,
+							unbounded coords=jump,
+							ytick={-3.2e-3,-1.6e-3,0,1.6e-3,3.2e-3},
+							scaled y ticks=false,
+							yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=5},
+						]
+						% Branches: ±r(θ)a(θ), with a(θ)=e^{-1/\theta^2}\sin(10/\theta) (θ≠0), r(θ)=sqrt(1+θ^2).
+						\addplot[blue!80!black, semithick, dashed] {r(x)*a(x)};
+						\addlegendentry{$\;\;r(\theta)a(\theta)$}
+						\addplot[red!80!black, semithick, dashdotted] {-r(x)*a(x)};
+						\addlegendentry{$-r(\theta)a(\theta)$}
+						% Hyper-objective: draw the lower envelope of the two branches.
+							\addplot[yellow!70!white, very thick, opacity=0.7] {-r(x)*abs(a(x))};
+							\addlegendentry{$F(\theta)$}
+							% Tie points theta_k = 10/(k pi), k=9,10,... (accumulating at 0).
+							\pgfplotsinvokeforeach{9,...,39}{
+								\addplot[black, only marks, mark=*, mark size=1.2pt, forget plot]
+									coordinates {({10/(#1*pi)},0)};
+							}
+						\end{axis}
+					\end{tikzpicture}
+					\caption{Two smooth branches and the resulting hyper-objective (kinks at ties $\theta_k=10/(k\pi)$, a countably infinite set accumulating at $0$, marked in black).}
+				\end{subfigure}
+			\caption{\textbf{Illustration of \Cref{ex:kink}.}
+			Left: selection switches between two endpoints of $\calS(\theta)$ according to the sign of $a(\theta)$.
+		Right: $F(\theta)=-r(\theta)|a(\theta)|$ is obtained by taking the smaller value between the two branches $\pm r(\theta)a(\theta)$, creating kinks at ties $a(\theta)=0$ (black dots).}
+		\label{fig:ex-kink}
+	\end{figure*}
+\begin{example}[Tie in \minimaselection creates kinks]\label{ex:kink}
+Let $\theta\in\R$ and $x=[x_1,x_2]\in\R^2$ and write $r(\theta)=\sqrt{1+\theta^2}$.
+Define $a(\theta):= e^{-1/\theta^2}\!\sin(10/\theta)$ for $\theta \neq 0$ and $a(0) = 0$.
+Consider the functions $f(\theta,x):=a(\theta)\,x_1 + x_2^2$ and $g(\theta,x):=\big(\|x\|^2-(r(\theta))^2\big)^2$, both of which belong to $\mathcal C^\infty(\R \times \R^2)$.
+The lower-level solution set is the circle
+\(
+\calS(\theta)=\{x\in\R^2:\ \|x\|=r(\theta)\}.
+\)
+On $\calS(\theta)$,
+$f(\theta,x)=a(\theta) x_1+r(\theta)^2-x_1^2$, which is a concave quadratic in $x_1$. Therefore, for $a(\theta)\neq 0$, the minimizer is unique and given by
+\(
+x^\star(\theta)= [ - \mathrm{sign}(a(\theta)) r(\theta), 0 ];
+\)
+at any $\theta$ with $a(\theta)=0$, we have
+\(
+\arg\min_{x\in\calS(\theta)} f(\theta,x)=\{[-r(\theta),0],[r(\theta),0]\},
+\)
+i.e., the selected optimistic minimizer is \emph{not unique}. Consequently, $F(\theta)=\min_{x\in\calS(\theta)} f(\theta,x)=-r(\theta)\,|a(\theta)|$. Since $a(\theta)=0$ at $\theta_k:=10/(k\pi)$ for each $k\in\mathbb{Z}\setminus\{0\}$, $F$ is not
+	differentiable at every $\theta_k$ (a countably infinite set accumulating at $0$).
+\end{example}
+
+
+% This mechanism is geometric: although $\calS(\theta)$ is a smooth manifold, the optimistic minimizer can
+% switch between competing branches at $\theta$'s where $\selectedminimizerset(\theta)$ is not unique, producing kinks in $F$.
+
+
+\textbf{Uniqueness in \minimaselection implies differentiability.}
+The preceding example suggests that non-uniqueness of the optimistic minimizer is the main obstruction to differentiability. Our first positive result shows that, under the \PLcirc\ geometry summarized in \Cref{prop:geometry}, uniqueness is sufficient to recover $\mathcal C^1$ regularity of $F$ and an explicit hyper-gradient formula.%
+
+
+\begin{theorem}[$\mathcal C^1$ regularity of the hyper-objective under uniqueness]\label{thm:F-diff-unique}
+Let \Cref{ass:plcirc} hold and assume $f \in \mathcal C^1$ and $g \in \mathcal C^3$.
+Fix $\theta_0\in\Theta$ and assume there exist an open set $\mathcal U$ containing $\theta_0$ such that, for all $\theta\in\mathcal U$, \(\arg\min_{x\in\calS(\theta)} f(\theta,x)\) is a singleton.
+Then there exists an open neighborhood $\mathcal U_0\subseteq\mathcal U$ of $\theta_0$ such that $F \in \mathcal{C}^1(\mathcal U_0)$.
+Moreover, for all $\theta\in\mathcal U_0$, the hyper-gradient is given by \cref{eq:hg_formula}.
+\end{theorem}
+\begin{remark} \label{remark_pseudoinverse}
+For compactness, denote \(\mathbf{H}:=\nabla^{2}_{xx}g(\theta,x^\star(\theta))\), and let $\mathbf{N}_\theta$ and $\mathbf{T}_\theta$ be orthogonal bases that span \(\calN_{x^\star(\theta)}^\theta\) and \(\calT_{x^\star(\theta)}^\theta\), respectively.
+Under the \(\PLcirc\) condition, \Cref{prop:geometry} implies \(\mathbf{N}_\theta^\top H \mathbf{N}_\theta \succ 0\);
+Besides, we have \(\mathbf{T}_\theta^\top \mathbf{H} \mathbf{T}_\theta = 0\).
+Consequently, we have $\mathbf{N}_\theta\left(\mathbf{N}_\theta^\top \mathbf{H} \mathbf{N}_\theta\right)^{-1} \mathbf{N}_\theta^\top$ coincides with the Moore--Penrose pseudoinverse of $\mathbf{H}$.
+\end{remark}
+
+
+\textbf{Uniqueness in \minimaselection alone is insufficient for \holder\ continuity of $\nabla F$.}
+From an optimization perspective, however, $\mathcal C^1$ regularity is not enough.
+For a non-asymptotic analysis, we typically need $\nabla F$ to be $\alpha$-\holder\ continuous for some $\alpha > 0$.
+However, in \Cref{ex:unique-nonsmooth} (deferred to
+Appendix~\ref{append:unique-nonsmooth-example}), we show that uniqueness alone is \emph{insufficient} to guarantee this property.
+The failure occurs when the upper-level objective restricted to the minimizer manifold has zero intrinsic second-order
+curvature at the selected point\footnote{One might instead try to require positivity of the ambient Hessian \(\nabla^2_{xx}f\) on tangent vectors, but this is not
+an intrinsic condition (see Appendix~\ref{append:unique-nonsmooth-example}).}. Accordingly, non-degeneracy must be stated for the restricted objective
+\(f(\theta,\cdot)|_{\calS(\theta)}\), i.e., through its Riemannian Hessian.
+\begin{definition}[Degenerate and non-degenerate optimistic minimizers]\label{def:degenerate-optimistic}
+Consider the setting of \Cref{thm:F-diff-unique}.
+Let \(\bar f_\theta:=f(\theta,\cdot)|_{\calS(\theta)}\). We say that $x^*(\theta)$ is a
+\emph{non-degenerate optimistic minimizer} for $\theta \in \mathcal{U}_0$ if the Riemannian Hessian\footnote{See
+\Cref{eq:riem-hess-restricted} in Appendix~\ref{append:regularity-assumption} for the convention used here.} of the restricted
+objective is positive definite at \(x^*(\theta)\), i.e., $\big\langle v,\mathrm{Hess}_{\calS(\theta)}\bar f_\theta(x^*(\theta))[v]\big\rangle>0$ for all $v\in\calT_{x^*(\theta)}^{\theta}\setminus\{0\}$.
+Equivalently, \(f(\theta,\cdot)\) has strictly positive intrinsic second-order derivative along every tangent direction
+of the manifold \(\calS(\theta)\) at \(x^*(\theta)\).
+If this condition fails, we call $x^*(\theta)$ a \emph{degenerate optimistic minimizer}. 
+\end{definition}
+
+\textbf{Non-degeneracy of the unique optimistic minimizer implies local smoothness of $F$.}
+To establish the stronger stability needed for the subsequent complexity analysis, we rule out this pathological case by assuming that the unique optimistic minimizer $x^\star(\theta)$ is non-degenerate.
+To prove the local smoothness of $F$, the main missing ingredient is to establish a $\mathcal C^1$ local branch for $x^\star(\theta)$.
+Once this is available, we can write $F(\theta)=f(\theta,x^\star(\theta))$ locally and then control $\nabla F$ using the regularity of $f,g$ together with the pseudoinverse hyper-gradient formula.
+The next theorem proves this branch regularity by first deriving a parameter-dependent local chart for \(\calS(\theta)\) from \Cref{prop:geometry}, and then applying the implicit function theorem to the restricted problem on that chart.
+\begin{theorem}[Smoothness of the hyper-objective under unique non-degenerate optimistic minimizer]\label{thm_hyp_obj_diff}
+Let $f \in \mathcal C^2$, $g \in \mathcal C^3$ and satisfy \Cref{ass:plcirc}.
+Fix $\theta_0\in\Theta$ and set \(x_0:=x^\star(\theta_0)\). Suppose that \(x_0\) is the unique optimistic minimizer and is non-degenerate in the sense of \Cref{def:degenerate-optimistic}.
+Then there exists a neighborhood $\mathcal U$ of $\theta_0$ and a (unique) $\mathcal C^1$ selection
+$x^\star:\mathcal U\to\R^d$ with $x^\star(\theta)\in\calS(\theta)$ such that $F(\theta)=f(\theta,x^\star(\theta))$ for all $\theta\in\mathcal U$.
+Consequently, \(\nabla F\) is locally Lipschitz.
+\end{theorem}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+\section{\texorpdfstring{\textcolor{blue}{\textsc{HG-MS}: Select-then-Differentiate with Minima Selection}}{\textsc{HG-MS}: Select-then-Differentiate with Minima Selection}}\label{sec:alg}
+\circledtextset{resize=real}
+
+The previous section gives a local regularity result. For algorithm design and convergence analysis on $\Theta$, we impose uniqueness and non-degeneracy globally.
+
+\begin{tcolorbox}[colback=gray!20, colframe=gray!50, boxrule=0pt, arc=0mm, left=0mm, right=0mm, top=0mm, bottom=0mm]
+\begin{assumption}[Unique and non-degenerate optimistic minimizer; \textbf{Global}]\label{ass:unique_min}
+For every $\theta\in\Theta$, the selected optimistic minimizer $x^\star(\theta)$ is unique and non-degenerate in the sense of \Cref{def:degenerate-optimistic}.
+\end{assumption}
+\end{tcolorbox}
+
+This yields global smoothness of the hyper-objective.
+
+\begin{proposition}\label{prop:F-smooth}
+Let $f \in \mathcal C^2$, $g \in \mathcal C^3$, and suppose \Cref{ass:plcirc,ass:unique_min} hold. There exists $L_F<\infty$ such that $\|\nabla F(\theta)-\nabla F(\theta')\|\le L_F\|\theta-\theta'\|$, for all $\theta,\theta'\in\Theta$. In particular, $F$ is $L_F$-smooth on $\Theta$.
+\end{proposition}
+
+Thus, the ideal upper-level update is projected gradient descent, $\theta_{t+1}:=\mathrm{Proj}_{\Theta}\big(\theta_t-\alpha_t\nabla F(\theta_t)\big),$ with $\nabla F$ given by \cref{eq:hg_formula}. Implementing this update requires two primitives: \circledtext*[height=1.5ex]{A} an approximate optimistic selector $x^\star(\theta)$;
+    \circledtext*[height=1.5ex]{B} an approximate pseudoinverse action
+    $\big[\nabla^2_{xx}g(\theta,x^\star(\theta))\big]^\dagger\nabla_x f(\theta,x^\star(\theta))$.
+These are challenging because $\calS(\theta)$ is an implicit non-convex manifold, and because the selected proxy may lie slightly off $\calS(\theta)$, making Hessian pseudoinverse computations unstable.
+
+\subsection{Algorithm Design}
+
+{\color{blue}
+Algorithm~\ref{alg:hg-minsel-lmc} states the \textsc{HG-MS} template with an abstract lower-level candidate generator,
+denoted by \(\textsc{CandidateGen}(\theta_t,g,N)\). For the convergence analysis, we instantiate
+\(\textsc{CandidateGen}\) with \(N\) independent finite-step ULA chains targeting the Gibbs law
+\(\gibbs_{\theta_t}^{\lambda}(\d x)\propto \exp\{-g(\theta_t,x)/\lambda\}\,\d x\), which enable a provable
+approximation of the optimistic minimizer \(x^\star(\theta_t)\); see
+\Cref{sec:theory}. In the experiments, we instead instantiate \(\textsc{CandidateGen}\) with finite-budget
+SGD/Adam-type lower-level optimizer branches trained on \(g(\theta_t,\cdot)\). Both choices use the same \(\BoN\)
+selection rule and the same select-then-differentiate update structure. In the rest of this section, we focus on the
+analyzed ULA/Gibbs instantiation and explain how it addresses the two computational challenges in
+\circledtext*[height=1.5ex]{A} and \circledtext*[height=1.5ex]{B}.
+}
+
+\textbf{\circledtext[height=1.5ex]{A} \BoN selection near $\calS(\theta)$.}
+Since $\calS(\theta)$ is implicit, we approximate it using the Gibbs measure $\gibbstheta(\d x)\propto \exp\{-g(\theta,x)/\lambda\}\,\d x$.
+Under the manifold regularity induced by \PLcirc, $\gibbs_\theta^\lambda$ concentrates in a thin tube around $\calS(\theta)$ as $\lambda\downarrow 0$; see \Cref{lem:gibbs-tube-width}. Thus, samples from $\gibbstheta$ serve as proxies for points on $\calS(\theta)$.
+Given samples $X_1,\ldots,X_N\sim\gibbstheta$, we approximate optimistic selection by choosing $i^\star\in\arg\min_{1\le i\le N} f(\theta,X_i)$ and setting $\hat{x}_N^\lambda(\theta):=X_{i^\star}$.
+Equivalently, \BoN acts as a lower-tail operation at level $\delta=1/N$, selecting from the best $\delta$ fraction of candidates under $f(\theta,\cdot)$. The resulting selection error and its geometric dependence on $\calS(\theta)$ are analyzed in Appendix~\ref{append:selection-error}. We sample from $\gibbstheta$ using ULA primitive\footnote{For the explicit oracle-complexity guarantee only, we take the chain starts to be
+\(\lambda\)-scaled Gaussians.} (see Appendix~\ref{append:lmc-ula}) \citep{chewi2024analysis}, whose convergence is controlled by the Poincar\'e inequality of \citep{gong2024poincare}; this yields a trade-off between selection accuracy and sampling cost.
+
+\begin{remark}
+Approximating $\calS(\theta)$ via $\gibbstheta$ also appears in \citep{masiha2025superquantile}, but their goal is to approximate only the \textbf{value} of $F$. Here we must approximate the selected \textbf{solution} itself in order to compute a hyper-gradient, which requires a different analysis.
+\end{remark}
+
+\textbf{\circledtext[height=1.5ex]{B} Hyper-gradient evaluation at the selected point.}
+After selecting $\hat{x}_N^\lambda(\theta_t)$, we estimate the hyper-gradient by substituting it for $x^\star(\theta_t)$ in \cref{eq:hg_formula}. Let $H_t:=\nabla^2_{xx}g(\theta_t,\hat{x}_N^\lambda(\theta_t))$ and $b_t:=\nabla_x f(\theta_t,\hat{x}_N^\lambda(\theta_t))$.
+We approximate $H_t^\dagger b_t$ by solving the ridge-regularized system $(H_t+\gamma I)\tilde v_t=b_t$ with conjugate gradients, using only Hessian--vector products, until $\|b_t-(H_t+\gamma I)\tilde v_t\|\le \eta_t$.
+The ridge parameter $\gamma\ge 0$ stabilizes the solve when $\hat{x}_N^\lambda(\theta_t)$ is close to, but not exactly on, $\calS(\theta_t)$: tangential zero eigenvalues of the exact Hessian can perturb to near-zero eigenvalues off the manifold. 
+For the theoretical guarantee, we also allow clipping, \(v_t:=\mathrm{Proj}_{\mathbb B_d(0;R_v)}(\tilde v_t)\).
+When this optional safeguard is omitted in practice, we set \(v_t=\tilde v_t\). The hyper-gradient estimate is then
+\begin{align}\label{eq:003}
+    \widehat h_t
+    :=
+    \nabla_\theta f(\theta_t,\hat{x}_N^\lambda(\theta_t))
+    -
+    \nabla^2_{\theta x}g(\theta_t,\hat{x}_N^\lambda(\theta_t))v_t,
+\end{align}
+followed by a projected step on $\Theta$. \Cref{alg:hg-minsel-lmc} summarizes the method.
+% the ULA primitive is deferred to Appendix~\ref{append:lmc-ula}.
+
+\begin{algorithm}[t]
+\caption{\textcolor{blue}{\textsc{HG-MS}: select-then-differentiate with finite candidates}}
+{\color{blue}
+\begin{algorithmic}[1]
+\Require initial $\theta_0\in\Theta$; stepsizes $\{\alpha_t\}$; candidate generator \(\textsc{CandidateGen}\) with its internal state and solver hyperparameters; number of candidates \(N\); CG tolerances $\{\eta_t\}$; ridge $\gamma\ge 0$; clip radius $R_v>0$
+\For{$t=0,1,2,\ldots$}
+    \State \textcolor{blue}{Generate candidates}
+    \((X_{t,1},\ldots,X_{t,N})\gets \textsc{CandidateGen}(\theta_t,g,N)\)
+    % \For{$i=1$ to $N$ \textbf{in parallel}}
+    %     \State 
+    % \EndFor
+    \State $i_t^\star\gets\arg\min_{1\le i\le N} f(\theta_t,X_{t,i})$; \quad
+    \(\tilde x_t\gets X_{t,i_t^\star}\)
+    \State Solve
+    \(
+        \big(\nabla^2_{xx}g(\theta_t,\tilde x_t)+\gamma I\big)\tilde v_t
+        =
+        \nabla_x f(\theta_t,\tilde x_t)
+    \)
+    by CG up to residual $\eta_t$
+    \State \textcolor{blue}{\textbf{(Optional safeguard)} set
+    \(v_t\gets \mathrm{Proj}_{\mathbb B_d(0;R_v)}(\tilde v_t)\); otherwise set \(v_t\gets\tilde v_t\)}
+    \State $\widehat h_t\gets
+    \nabla_\theta f(\theta_t,\tilde x_t)
+    -
+    \nabla^2_{\theta x}g(\theta_t,\tilde x_t)v_t$
+    \State $\theta_{t+1}\gets
+    \mathrm{Proj}_{\Theta}\big(\theta_t-\alpha_t\widehat h_t\big)$
+\EndFor
+\end{algorithmic}
+}
+% \begin{algorithmic}[1]
+% \INPUT initial $\theta_0\in\Theta$; stepsizes $\{\alpha_t\}$; temperature $\lambda$; number of chains $N$; ULA steps $K$ and stepsize $h$; CG tolerances $\{\eta_t\}$; ridge $\gamma\ge 0$; clip radius $R_v>0$.
+% \STATE Initialize chain states $X^{(0)}_{0,1},\ldots,X^{(0)}_{0,N}$.
+% \FOR{$t=0,1,2,\ldots$}
+%     \FOR{$i=1$ to $N$ \textbf{in parallel}}
+%         \STATE $X_{t,i}\leftarrow \textsc{ULA}(\theta_t,g,X^{(0)}_{t,i},\lambda,K,h)$.
+%     \ENDFOR
+%     \STATE $i_t^\star\leftarrow\arg\min_{1\le i\le N} f(\theta_t,X_{t,i})$; \quad
+%     $\hat{x}_N^\lambda(\theta_t)\leftarrow X_{t,i_t^\star}$.
+%     \STATE Solve
+%     \(
+%         \big(\nabla^2_{xx}g(\theta_t,\hat{x}_N^\lambda(\theta_t))+\gamma I\big)\tilde v_t
+%         =
+%         \nabla_x f(\theta_t,\hat{x}_N^\lambda(\theta_t))
+%     \)
+%     by CG up to residual $\eta_t$.
+%     \STATE \textbf{(Safeguard)} $v_t\leftarrow \mathrm{Proj}_{\mathbb B_d(0;R_v)}(\tilde v_t)$; otherwise set $v_t=\tilde v_t$.
+%     \STATE $\widehat h_t\leftarrow
+%     \nabla_\theta f(\theta_t,\hat{x}_N^\lambda(\theta_t))
+%     -
+%     \nabla^2_{\theta x}g(\theta_t,\hat{x}_N^\lambda(\theta_t))v_t$.
+%     \STATE $\theta_{t+1}\leftarrow
+%     \mathrm{Proj}_{\Theta}\big(\theta_t-\alpha_t\widehat h_t\big)$.
+% \ENDFOR
+% \end{algorithmic}
+\label{alg:hg-minsel-lmc}
+\end{algorithm}
+
+
+\input{Section:Convergence_HG-MS_Neurips}
+
+
+
+
+
+
+\section{Empirical Evaluations}\label{sec:experiments}
+\paragraph{Overview.}
+We study minima selection for hyper-gradients across LLM source-reweighting and MNIST~\citep{lecun1998mnist} benchmarks. The main text focuses on the real-world LLM
+data-composition benchmarks; the controlled two-source GPT-2 experiments are reported in
+Appendix~\ref{subsec:llm}, and the two MNIST benchmarks are reported in Appendix~\ref{subsec:dhc} (data hyper-cleaning)
+and Appendix~\ref{subsec:imb} (imbalanced loss tuning). Across all experiments, the lower level minimizes a training
+objective $g(\theta,\cdot)$ while the upper level evaluates a validation objective $f(\theta,\cdot)$ on a different target
+distribution or metric.
+In this section, \textsc{HG-MS} refers to practical finite-budget implementations of the same algorithmic template as the analyzed method.
+\textcolor{blue}{In the LLM source-reweighting experiments, the candidate generator for \textsc{HG-MS} is a set of one-update SGD lower-model branches; this is the same lower-level optimizer/update rule used by the iterative bilevel baselines, with \textsc{HG-MS} differing by generating multiple branches and selecting the one with the smallest validation objective.}
+The main LLM comparisons use a common implementation and matched downstream fine-tuning budgets. We compare against the vanilla hyper-gradient baseline, denoted \textsc{HG-baseline}, together with \textsc{ScaleBiO}
+\citep{pan2025scalebio}, \textsc{LESS} \citep{xia2024less}, and \textsc{RHO-LOSS}
+\citep{mindermann2022prioritized}.
+
+\subsection{Real-world LLM applications}\label{subsec:llm-realworld}
+We test the source-reweighting template on the LLM data-composition benchmarks of \citet{pan2025scalebio}: mathematical reasoning and instruction following. These experiments use multi-source LoRA fine-tuning portfolios. Appendix~\ref{append:exp-llm-real} gives the source inventories, budgets, inference, and judging details; here we summarize the matched-budget outcomes.
+
+\textbf{Bilevel formulation.}
+Both real-world benchmarks use the same source-reweighting formulation. Let \(p\) be the number of training sources, let
+\(\theta\in\R^p\) be source logits, and let \(\omega=\softmax(\theta)\in\Delta^{p-1}\) be the induced source weights. Let
+\(y\) denote the trainable LoRA adapter parameters for a fixed base model. With training sources
+\(\mathcal D^{\mathrm{tr}}_1,\ldots,\mathcal D^{\mathrm{tr}}_p\) and a held-out validation set
+\(\mathcal D^{\mathrm{val}}\), the reweighting stage uses \(g(\theta,y):=\sum_{s=1}^p \omega_s|\mathcal D^{\mathrm{tr}}_s|^{-1}\sum_{\xi\in\mathcal D^{\mathrm{tr}}_s}\ell(y;\xi)\) and \(f(y):=|\mathcal D^{\mathrm{val}}|^{-1}\sum_{\xi\in\mathcal D^{\mathrm{val}}}\ell_{\mathrm{val}}(y;\xi)\).
+Here \(\ell\) is the standard token-level next-token cross-entropy loss used for supervised fine-tuning on source examples, and \(\ell_{\mathrm{val}}\) is the same token-level cross-entropy loss evaluated on held-out validation examples during source reweighting. After reweighting, the learned \(\omega\) is converted into source counts for a final one-epoch supervised fine-tuning run, and the resulting checkpoint is evaluated on the task metrics reported below (GSM8K/MATH accuracy or MT-Bench score).
+
+\textbf{Mathematical reasoning benchmark.}
+Following Section~4.2.2 of \citet{pan2025scalebio}, this benchmark uses a ten-source portfolio and evaluates the final fine-tuned checkpoint on GSM8K and MATH. All methods share the source portfolio, final one-epoch fine-tuning stage, and seed.
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Mathematical reasoning.}
+Scores for the ten-source math-reasoning portfolio.}
+  \label{tab:llm-realworld-math}
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{GSM8K} & \multicolumn{3}{c}{MATH} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Method & Llama-3-8B & Qwen-2-7B & Gemma-2-9B & Llama-3-8B & Qwen-2-7B & Gemma-2-9B \\
+    \midrule
+    Uniform Weighting & $60.06$ & $60.03$ & $78.08$ & $30.24$ & $30.26$ & $37.29$ \\
+    RHO-LOSS          & $65.43$ & $63.15$ & $78.47$ & $25.89$ & $33.40$ & $37.35$ \\
+    LESS              & $74.45$ & $65.28$ & $79.28$ & $29.93$ & $29.24$ & $38.00$ \\
+    ScaleBiO          & $66.19$ & $75.74$ & $79.62$ & $30.58$ & $36.93$ & $37.98$ \\
+    HG-baseline       & $73.77$ & $68.46$ & $80.14$ & $30.49$ & $34.27$ & $38.23$ \\
+    HG-MS             & $\textbf{74.85}$ & $\mathbf{82.03}$ & $\mathbf{80.86}$ & $\mathbf{30.86}$ & $\mathbf{38.98}$ & $\mathbf{38.48}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table*}
+\Cref{tab:llm-realworld-math} reports final test accuracies in percent after the shared fine-tuning stage: GSM8K measures grade-school math word problems, while MATH measures competition-style mathematical problem solving. For all iterative methods, the matched reweighting stage is approximately $9$h for \texttt{Qwen-2-7B}, $12$h for \texttt{Llama-3-8B}, and $15$h for \texttt{Gemma-2-9B}. Under these budgets, \textsc{HG-MS} improves over \textsc{HG-baseline} and is best in every reported GSM8K and MATH column. As supplementary diagnostics for \Cref{tab:llm-realworld-math}, Appendix~\ref{append:exp-llm-real} reports a \texttt{Qwen-2-7B} budget sweep in \Cref{tab:llm-budget-sensitivity-qwen} and a fixed-budget branch-count sensitivity study in \Cref{tab:llm-branch-ablation-qwen}. The budget sweep changes only the iterative reweighting time ($3$h, $9$h, $15$h, and $21$h), while the branch-count study keeps the nine-hour budget fixed and varies the number of candidate branches \(N\). Across these diagnostics, \textsc{HG-MS} learns source distributions distinct from \textsc{HG-baseline} and \textsc{ScaleBiO}; the main \(N=4\), 9h configuration gives the strongest completed GSM8K/MATH results.
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Large-model math and instruction following.}
+  Left: \texttt{Qwen2.5-32B} math results. Right: MT-Bench scores for the eighteen-source instruction portfolio.}
+  \label{tab:llm-realworld-math-large}
+  \label{tab:llm-realworld-instr-mtbench}
+  \begin{minipage}[t]{0.34\textwidth}
+  \centering
+  \textbf{(a) \texttt{Qwen2.5-32B} math}\\[2pt]
+  \begin{adjustbox}{max width=1.065\linewidth}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & GSM8K & MATH \\
+    \midrule
+    Uniform Weighting     & 78.19 & 43.30 \\
+    RHO-LOSS              & \texttt{OOM} & \texttt{OOM} \\
+    LESS                  & \texttt{OOM} & \texttt{OOM} \\
+    ScaleBiO              & 88.4 & 51.29 \\
+	HG-baseline       	  & 86.81 & 46.82\\
+    HG-MS                 & \textbf{92.58} & \textbf{53.32} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.55\textwidth}
+  \centering
+  \textbf{(b) Instruction following}\\[2pt]
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{lccc}
+    \toprule
+    Method & Llama-3-8B & Qwen-2-7B & Gemma-2-9B \\
+    \midrule
+    Uniform Weighting & 7.07 & 6.54 & 8.04 \\
+    RHO-LOSS          & 7.09 & 6.37 & 8.29 \\
+    LESS              & 7.06 & 6.80 & 8.19 \\
+    ScaleBiO          & \textbf{7.36} & 6.58 & 8.11 \\
+    HG-baseline       & 7.32 & 6.58 & 8.09 \\
+    HG-MS             & 7.33 & \textbf{6.92} & \textbf{8.30} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+  \end{minipage}
+\end{table*}
+
+\textbf{Large-model results.}
+\Cref{tab:llm-realworld-math-large} (left panel) reports source-reweighting results on \texttt{Qwen2.5-32B} under the same ten-source math portfolio. Each completed non-\texttt{OOM}\footnote{Here \texttt{OOM} denotes out-of-memory under the same large-model memory budget.
+} row applies the corresponding method to the 32B model itself, uses the resulting source mixture to form the full \(20\)K-example final fine-tuning set, and evaluates the final checkpoint with the same decoding pipeline on the full GSM8K/MATH test sets (\(1319\) and \(4989\) examples). In this large-model setting, \textsc{HG-MS} is strongest among the completed rows on both GSM8K and MATH, scoring \(92.58\%\) and \(53.32\%\), respectively; this improves over \textsc{ScaleBiO} by \(4.18\) points on GSM8K and \(2.03\) points on MATH.
+
+\textbf{Instruction-following benchmark.}
+Following Section~4.2.1 and Table~2 of \citet{pan2025scalebio}, this benchmark uses the released eighteen-source ScaleBiO portfolio, mixing general-chat data with multilingual Alpaca variants. Evaluation uses MT-Bench: $80$ multi-turn questions scored by a GPT-4o judge on a $0$--$10$ scale.
+\Cref{tab:llm-realworld-instr-mtbench} (right panel) reports the completed MT-Bench comparison. \textsc{HG-MS} is best on \texttt{Qwen-2-7B} ($6.92$) and \texttt{Gemma-2-9B} ($8.30$), while \textsc{ScaleBiO} is best on \texttt{Llama-3-8B} ($7.36$). The Llama gap is small ($7.33$ for \textsc{HG-MS}), so the table provides matched-budget evidence that explicit minima selection remains competitive in instruction-following source reweighting.
+
+\bibliography{reference}
+\bibliographystyle{plainnat}
+
+
+\input{Appendix_neurips}
+\end{document}

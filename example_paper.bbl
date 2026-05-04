@@ -1,0 +1,511 @@
+\begin{thebibliography}{73}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ablin et~al.(2020)Ablin, Peyr{\'e}, and Moreau]{ablin2020super}
+Pierre Ablin, Gabriel Peyr{\'e}, and Thomas Moreau.
+\newblock Super-efficiency of automatic differentiation for functions defined
+  as a minimum.
+\newblock In \emph{International Conference on Machine Learning}, pages 32--41.
+  PMLR, 2020.
+
+\bibitem[Arbel and Mairal(2021)]{arbel2021amortized}
+Michael Arbel and Julien Mairal.
+\newblock Amortized implicit differentiation for stochastic bilevel
+  optimization.
+\newblock \emph{arXiv preprint arXiv:2111.14580}, 2021.
+
+\bibitem[Arbel and Mairal(2022)]{arbel2022non}
+Michael Arbel and Julien Mairal.
+\newblock Non-convex bilevel games with critical point selection maps.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  35:\penalty0 8013--8026, 2022.
+
+\bibitem[Bai et~al.(2025)Bai, Ye, and Zeng]{bai2025optimality}
+Kuang Bai, Jane~J Ye, and Shangzhi Zeng.
+\newblock Optimality conditions for bilevel programmes via moreau envelope
+  reformulation.
+\newblock \emph{Optimization}, 74\penalty0 (12):\penalty0 2685--2719, 2025.
+
+\bibitem[Bertinetto et~al.(2018)Bertinetto, Henriques, Torr, and
+  Vedaldi]{bertinetto2018meta}
+Luca Bertinetto, Joao~F Henriques, Philip~HS Torr, and Andrea Vedaldi.
+\newblock Meta-learning with differentiable closed-form solvers.
+\newblock \emph{arXiv preprint arXiv:1805.08136}, 2018.
+
+\bibitem[Blondel et~al.(2022)Blondel, Berthet, Cuturi, Frostig, Hoyer,
+  Llinares-L{\'o}pez, Pedregosa, and Vert]{blondel2022efficient}
+Mathieu Blondel, Quentin Berthet, Marco Cuturi, Roy Frostig, Stephan Hoyer,
+  Felipe Llinares-L{\'o}pez, Fabian Pedregosa, and Jean-Philippe Vert.
+\newblock Efficient and modular implicit differentiation.
+\newblock \emph{Advances in neural information processing systems},
+  35:\penalty0 5230--5242, 2022.
+
+\bibitem[Bolte et~al.(2025)Bolte, Le, Pauwels, and Vaiter]{bolte2025bilevel}
+J{\'e}r{\^o}me Bolte, Quoc-Tung Le, Edouard Pauwels, and Samuel Vaiter.
+\newblock Bilevel gradient methods and morse parametric qualification.
+\newblock \emph{arXiv preprint arXiv:2502.09074}, 2025.
+
+\bibitem[Chen et~al.(2025)Chen, Li, and So]{chen2025setsmoothness}
+He~Chen, Jiajin Li, and Anthony Man-Cho So.
+\newblock Set smoothness unlocks clarke hyper-stationarity in bilevel
+  optimization.
+\newblock \emph{arXiv preprint arXiv:2506.04587}, 2025.
+
+\bibitem[Chen et~al.(2024)Chen, Xu, and Zhang]{chen2023bilevel}
+Lesi Chen, Jing Xu, and Jingzhao Zhang.
+\newblock On finding small hyper-gradients in bilevel optimization: Hardness
+  results and improved analysis.
+\newblock In \emph{The Thirty Seventh Annual Conference on Learning Theory},
+  pages 947--980. PMLR, 2024.
+
+\bibitem[Chewi et~al.(2024)Chewi, Erdogdu, Li, Shen, and
+  Zhang]{chewi2024analysis}
+Sinho Chewi, Murat~A Erdogdu, Mufan Li, Ruoqi Shen, and Matthew~S Zhang.
+\newblock Analysis of langevin monte carlo from poincare to log-sobolev.
+\newblock \emph{Foundations of Computational Mathematics}, pages 1--51, 2024.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021training}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+  Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano,
+  Christopher Hesse, and John Schulman.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2110.14168}.
+
+\bibitem[Colson et~al.(2007)Colson, Marcotte, and Savard]{colson2007overview}
+Beno{\^i}t Colson, Patrice Marcotte, and Gilles Savard.
+\newblock An overview of bilevel optimization.
+\newblock \emph{Annals of Operations Research}, 153\penalty0 (1):\penalty0
+  235--256, 2007.
+
+\bibitem[Criscitiello et~al.(2025)Criscitiello, Rebjock, and
+  Boumal]{criscitiello2025}
+Chris Criscitiello, Quentin Rebjock, and Nicolas Boumal.
+\newblock If a smooth function is globally {PŁ} and coercive, then it has a
+  unique minimizer, 2025.
+\newblock URL \url{www.racetothebottom.xyz/posts/PL-smooth-unique/}.
+
+\bibitem[Dagr{\'e}ou et~al.(2022)Dagr{\'e}ou, Ablin, Vaiter, and
+  Moreau]{dagreou2022framework}
+Mathieu Dagr{\'e}ou, Pierre Ablin, Samuel Vaiter, and Thomas Moreau.
+\newblock A framework for bilevel optimization that enables stochastic and
+  global variance reduction algorithms.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/aa84ec1ac3f5fdcf77bce2c22705ab77-Abstract-Conference.html}.
+
+\bibitem[Dempe(2002)]{dempe2002foundations}
+Stephan Dempe.
+\newblock \emph{Foundations of bilevel programming}.
+\newblock Springer, 2002.
+
+\bibitem[Dempe and Zemkoho(2020)]{dempe2020bilevel}
+Stephan Dempe and Alain Zemkoho.
+\newblock Bilevel optimization.
+\newblock In \emph{Springer optimization and its applications}, volume 161.
+  Springer, 2020.
+
+\bibitem[Dempe and Zemkoho(2012)]{dempe2012kkt}
+Stephan Dempe and Alain~B Zemkoho.
+\newblock On the karush--kuhn--tucker reformulation of the bilevel optimization
+  problem.
+\newblock \emph{Nonlinear Analysis: Theory, Methods \& Applications},
+  75\penalty0 (3):\penalty0 1202--1218, 2012.
+
+\bibitem[Dempe et~al.(2007)Dempe, Dutta, and Mordukhovich]{dempe2007new}
+Stephan Dempe, Joydeep Dutta, and BS~Mordukhovich.
+\newblock New necessary optimality conditions in optimistic bilevel
+  programming.
+\newblock \emph{Optimization}, 56\penalty0 (5-6):\penalty0 577--604, 2007.
+
+\bibitem[Dontchev and Rockafellar(2009)]{dontchev2009implicit}
+Asen~L Dontchev and R~Tyrrell Rockafellar.
+\newblock \emph{Implicit functions and solution mappings}, volume 543.
+\newblock Springer, 2009.
+
+\bibitem[Draxler et~al.(2018)Draxler, Veschgini, Salmhofer, and
+  Hamprecht]{draxler2018essentially}
+Felix Draxler, Kambis Veschgini, Manfred Salmhofer, and Fred Hamprecht.
+\newblock Essentially no barriers in neural network energy landscape.
+\newblock In \emph{International conference on machine learning}, pages
+  1309--1318. PMLR, 2018.
+
+\bibitem[Feurer and Hutter(2019)]{feurer2019hyperparameter}
+Matthias Feurer and Frank Hutter.
+\newblock Hyperparameter optimization.
+\newblock \emph{Automated machine learning: Methods, systems, challenges},
+  pages 3--33, 2019.
+
+\bibitem[Finn et~al.(2017)Finn, Abbeel, and Levine]{finn2017maml}
+Chelsea Finn, Pieter Abbeel, and Sergey Levine.
+\newblock Model-agnostic meta-learning for fast adaptation of deep networks.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  1126--1135. PMLR, 2017.
+
+\bibitem[Franceschi et~al.(2017)Franceschi, Donini, Frasconi, and
+  Pontil]{franceschi2017forward}
+Luca Franceschi, Michele Donini, Paolo Frasconi, and Massimiliano Pontil.
+\newblock Forward and reverse gradient-based hyperparameter optimization.
+\newblock In \emph{International conference on machine learning}, pages
+  1165--1173. PMLR, 2017.
+
+\bibitem[Gao et~al.(2023)Gao, Ye, Yin, Zeng, and Zhang]{gao2023moreau}
+Lucy~L Gao, Jane~J Ye, Haian Yin, Shangzhi Zeng, and Jin Zhang.
+\newblock Moreau envelope based difference-of-weakly-convex reformulation and
+  algorithm for bilevel programs.
+\newblock \emph{arXiv preprint arXiv:2306.16761}, 2023.
+
+\bibitem[Garipov et~al.(2018)Garipov, Izmailov, Podoprikhin, Vetrov, and
+  Wilson]{garipov2018loss}
+Timur Garipov, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry~P Vetrov, and
+  Andrew~G Wilson.
+\newblock Loss surfaces, mode connectivity, and fast ensembling of dnns.
+\newblock \emph{Advances in neural information processing systems}, 31, 2018.
+
+\bibitem[Ghadimi et~al.(2016)Ghadimi, Lan, and Zhang]{ghadimi2016mini}
+Saeed Ghadimi, Guanghui Lan, and Hongchao Zhang.
+\newblock Mini-batch stochastic approximation methods for nonconvex stochastic
+  composite optimization.
+\newblock \emph{Mathematical Programming}, 155\penalty0 (1-2):\penalty0
+  267--305, 2016.
+
+\bibitem[Gong et~al.(2024)Gong, He, and Shen]{gong2024poincare}
+Yun Gong, Niao He, and Zebang Shen.
+\newblock Poincare inequality for local log-polyak-lojasiewicz measures:
+  Non-asymptotic analysis in low-temperature regime.
+\newblock \emph{arXiv preprint arXiv:2501.00429}, 2024.
+
+\bibitem[Hasenpflug et~al.(2024)Hasenpflug, Rudolf, and
+  Sprungk]{hasenpflug2024wasserstein}
+Mareike Hasenpflug, Daniel Rudolf, and Bj{\"o}rn Sprungk.
+\newblock Wasserstein convergence rates of increasingly concentrating
+  probability measures.
+\newblock \emph{The Annals of Applied Probability}, 34\penalty0 (3):\penalty0
+  3320--3347, 2024.
+
+\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Kadavath, Arora, Basart, Tang,
+  Song, and Steinhardt]{hendrycks2021measuring}
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric
+  Tang, Dawn Song, and Jacob Steinhardt.
+\newblock Measuring mathematical problem solving with the {MATH} dataset.
+\newblock In \emph{Proceedings of the Neural Information Processing Systems
+  Track on Datasets and Benchmarks}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2103.03874}.
+
+\bibitem[Hong et~al.(2023)Hong, Wai, Wang, and Yang]{hong2023two}
+Mingyi Hong, Hoi-To Wai, Zhaoran Wang, and Zhuoran Yang.
+\newblock A two-timescale stochastic algorithm framework for bilevel
+  optimization: Complexity analysis and application to actor-critic.
+\newblock \emph{SIAM Journal on Optimization}, 33\penalty0 (1):\penalty0
+  147--180, 2023.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {L}o{RA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Huang(2024)]{huang2024optimal}
+Feihu Huang.
+\newblock Optimal hessian/jacobian-free nonconvex-pl bilevel optimization.
+\newblock \emph{arXiv preprint arXiv:2407.17823}, 2024.
+
+\bibitem[Jian et~al.(2025)Jian, Yang, Gao, Ni, Yang, Xiao, Liu, and
+  Ouyang]{jian2025spo}
+Chengtao Jian, Kai Yang, Tianhao Gao, Wuguang Ni, Keying Yang, Bowen Xiao,
+  Jiajun Liu, and Ye~Ouyang.
+\newblock Stable preference optimization: A bilevel approach to catastrophic
+  preference shift.
+\newblock \emph{arXiv preprint arXiv:2507.07723}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2507.07723}.
+
+\bibitem[Jiang et~al.(2025)Jiang, Li, Hong, and Zhang]{jiang2025correspondence}
+Xiaotian Jiang, Jiaxiang Li, Mingyi Hong, and Shuzhong Zhang.
+\newblock A correspondence-driven approach for bilevel decision-making with
+  nonconvex lower-level problems.
+\newblock \emph{arXiv preprint arXiv:2509.01148}, 2025.
+
+\bibitem[Kwon et~al.(2023)Kwon, Kwon, Wright, and Nowak]{kwon2023penalty}
+Jeongyeol Kwon, Dohyun Kwon, Steve Wright, and Robert Nowak.
+\newblock On penalty methods for nonconvex bilevel optimization and first-order
+  stochastic approximation.
+\newblock \emph{arXiv preprint arXiv:2309.01753}, 2023.
+
+\bibitem[LeCun et~al.(1998)LeCun, Cortes, and Burges]{lecun1998mnist}
+Yann LeCun, Corinna Cortes, and Christopher J.~C. Burges.
+\newblock {The MNIST Database of Handwritten Digits}.
+\newblock \url{http://yann.lecun.com/exdb/mnist/}, 1998.
+
+\bibitem[Lee(2006)]{lee2006riemannian}
+John~M Lee.
+\newblock \emph{Riemannian manifolds: an introduction to curvature}, volume
+  176.
+\newblock Springer Science \& Business Media, 2006.
+
+\bibitem[Liu et~al.(2022{\natexlab{a}})Liu, Ye, Wright, Stone, and
+  Liu]{liu2022bome}
+Bo~Liu, Mao Ye, Stephen Wright, Peter Stone, and Qiang Liu.
+\newblock Bome! bilevel optimization made easy: A simple first-order approach.
+\newblock \emph{Advances in neural information processing systems},
+  35:\penalty0 17248--17262, 2022{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2022{\natexlab{b}})Liu, Zhu, and Belkin]{liu2022loss}
+Chaoyue Liu, Libin Zhu, and Mikhail Belkin.
+\newblock Loss landscapes and optimization in over-parameterized non-linear
+  systems and neural networks.
+\newblock \emph{Applied and Computational Harmonic Analysis}, 59:\penalty0
+  85--116, 2022{\natexlab{b}}.
+
+\bibitem[Liu et~al.(2019)Liu, Simonyan, and Yang]{liu2019darts}
+Hanxiao Liu, Karen Simonyan, and Yiming Yang.
+\newblock Darts: Differentiable architecture search.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+
+\bibitem[Liu et~al.(2021{\natexlab{a}})Liu, Gao, Zhang, Meng, and
+  Lin]{liu2021investigating}
+Risheng Liu, Jiaxin Gao, Jin Zhang, Deyu Meng, and Zhouchen Lin.
+\newblock Investigating bi-level optimization for learning and vision from a
+  unified perspective: A survey and beyond.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 44\penalty0 (12):\penalty0 10045--10067, 2021{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2021{\natexlab{b}})Liu, Liu, Zeng, and
+  Zhang]{liu2021towards}
+Risheng Liu, Yaohua Liu, Shangzhi Zeng, and Jin Zhang.
+\newblock Towards gradient-based bilevel optimization with non-convex followers
+  and beyond.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  34:\penalty0 8662--8675, 2021{\natexlab{b}}.
+
+\bibitem[Liu(2020)]{liu2020poincare}
+Yuan Liu.
+\newblock The poincar{\'e} inequality and quadratic transportation-variance
+  inequalities.
+\newblock \emph{arXiv preprint arXiv:1902.04196}, 2020.
+
+\bibitem[Lorraine et~al.(2020)Lorraine, Vicol, and
+  Duvenaud]{lorraine2020optimizing}
+Jonathan Lorraine, Paul Vicol, and David Duvenaud.
+\newblock Optimizing millions of hyperparameters by implicit differentiation.
+\newblock In \emph{International conference on artificial intelligence and
+  statistics}, pages 1540--1552. PMLR, 2020.
+
+\bibitem[Lu(2025)]{Lu25tsp}
+Songtao Lu.
+\newblock {TSP}: A two-sided smoothed primal-dual method for nonconvex bilevel
+  optimization.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267, pages 40665--40708. PMLR, 2025.
+
+\bibitem[Luo et~al.(1996)Luo, Pang, and Ralph]{luo1996mathematical}
+Zhi-Quan Luo, Jong-Shi Pang, and Daniel Ralph.
+\newblock \emph{Mathematical programs with equilibrium constraints}.
+\newblock Cambridge University Press, 1996.
+
+\bibitem[Masiha et~al.(2025)Masiha, Shen, Kiyavash, and
+  He]{masiha2025superquantile}
+Saeed Masiha, Zebang Shen, Negar Kiyavash, and Niao He.
+\newblock Superquantile-gibbs relaxation for minima-selection in bi-level
+  optimization.
+\newblock \emph{arXiv preprint arXiv:2505.05991}, 2025.
+
+\bibitem[Menz and Schlichting(2014)]{menz2014poincare}
+Georg Menz and Andr{\'e} Schlichting.
+\newblock Poincar{\'e} and logarithmic sobolev inequalities by decomposition of
+  the energy landscape.
+\newblock \emph{The Annals of Probability}, 42\penalty0 (5):\penalty0
+  1809--1884, 2014.
+\newblock \doi{10.1214/14-AOP908}.
+
+\bibitem[Mindermann et~al.(2022)Mindermann, Brauner, Razzak, Sharma, Kirsch,
+  Xu, H{\"o}ltgen, Gomez, Morisot, Farquhar, and
+  Gal]{mindermann2022prioritized}
+S{\"o}ren Mindermann, Jan~M Brauner, Muhammed~T Razzak, Mrinank Sharma, Andreas
+  Kirsch, Winnie Xu, Benedikt H{\"o}ltgen, Aidan~N Gomez, Adrien Morisot,
+  Sebastian Farquhar, and Yarin Gal.
+\newblock Prioritized training on points that are learnable, worth learning,
+  and not yet learnt.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pages 15630--15649. PMLR, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/mindermann22a.html}.
+
+\bibitem[Nesterov(2003)]{nesterov2003introductory}
+Yurii Nesterov.
+\newblock \emph{Introductory lectures on convex optimization: A basic course},
+  volume~87.
+\newblock Springer Science \& Business Media, 2003.
+
+\bibitem[Nguyen(2019)]{nguyen2019connected}
+Quynh Nguyen.
+\newblock On connected sublevel sets in deep learning.
+\newblock In \emph{International conference on machine learning}, pages
+  4790--4799. PMLR, 2019.
+
+\bibitem[Nocedal and Wright(2006)]{nocedal2006numerical}
+Jorge Nocedal and Stephen~J. Wright.
+\newblock \emph{Numerical Optimization}.
+\newblock Springer Series in Operations Research and Financial Engineering.
+  Springer, New York, 2 edition, 2006.
+
+\bibitem[Pan et~al.(2025)Pan, Zhang, Zhang, Pan, Xu, Zhang, Pi, Wang, and
+  Zhang]{pan2025scalebio}
+Rui Pan, Dylan Zhang, Hanning Zhang, Xingyuan Pan, Minrui Xu, Jipeng Zhang,
+  Renjie Pi, Xiaoyu Wang, and Tong Zhang.
+\newblock {S}cale{B}i{O}: Scalable bilevel optimization for {LLM} data
+  reweighting.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 31959--31982,
+  Vienna, Austria, 2025. Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2025.acl-long.1543}.
+\newblock URL \url{https://aclanthology.org/2025.acl-long.1543/}.
+
+\bibitem[Pedregosa(2016)]{pedregosa2016hypergrad}
+Fabian Pedregosa.
+\newblock Hyperparameter optimization with approximate gradient.
+\newblock In \emph{International conference on machine learning}, pages
+  737--746. PMLR, 2016.
+
+\bibitem[Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
+  Sutskever]{radford2019language}
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
+  Sutskever.
+\newblock Language models are unsupervised multitask learners.
+\newblock \emph{OpenAI Technical Report}, 2019.
+
+\bibitem[Rebjock and Boumal(2024)]{rebjock2024fast}
+Quentin Rebjock and Nicolas Boumal.
+\newblock Fast convergence to non-isolated minima: four equivalent conditions
+  for c 2 functions.
+\newblock \emph{Mathematical Programming}, pages 1--49, 2024.
+
+\bibitem[Ren et~al.(2018)Ren, Zeng, Yang, and Urtasun]{ren2018reweight}
+Mengye Ren, Wenyuan Zeng, Bin Yang, and Raquel Urtasun.
+\newblock Learning to reweight examples for robust deep learning.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  4334--4343. PMLR, 2018.
+
+\bibitem[Shaban et~al.(2019)Shaban, Cheng, Hatch, and
+  Boots]{shaban2019truncated}
+Amirreza Shaban, Ching-An Cheng, Nathan Hatch, and Byron Boots.
+\newblock Truncated back-propagation for bilevel optimization.
+\newblock In \emph{The 22nd international conference on artificial intelligence
+  and statistics}, pages 1723--1732. PMLR, 2019.
+
+\bibitem[Shen et~al.(2025{\natexlab{a}})Shen, Xiao, and Chen]{shen2025penalty}
+H.~Shen, Q.~Xiao, and T.~Chen.
+\newblock On penalty-based bilevel gradient descent method.
+\newblock \emph{Mathematical Programming}, 2025{\natexlab{a}}.
+\newblock \doi{10.1007/s10107-025-02194-4}.
+\newblock URL \url{https://doi.org/10.1007/s10107-025-02194-4}.
+
+\bibitem[Shen and Chen(2023)]{shen2023penalty}
+Han Shen and Tianyi Chen.
+\newblock On penalty-based bilevel gradient descent method.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  30992--31015. PMLR, 2023.
+
+\bibitem[Shen et~al.(2025{\natexlab{b}})Shen, Chen, Das, and
+  Chen]{shen2025seal}
+Han Shen, Pin-Yu Chen, Payel Das, and Tianyi Chen.
+\newblock {SEAL:} safety-enhanced aligned {LLM} fine-tuning via bilevel data
+  selection.
+\newblock In \emph{The Thirteenth International Conference on Learning
+  Representations, {ICLR} 2025, Singapore, April 24-28, 2025}. OpenReview.net,
+  2025{\natexlab{b}}.
+\newblock URL \url{https://openreview.net/forum?id=VHguhvcoM5}.
+
+\bibitem[Venturi et~al.(2018)Venturi, Bandeira, and Bruna]{venturi2018spurious}
+Luca Venturi, Afonso~S Bandeira, and Joan Bruna.
+\newblock Spurious valleys in two-layer neural network optimization landscapes.
+\newblock \emph{arXiv preprint arXiv:1802.06384}, 2018.
+
+\bibitem[Vicente and Calamai(1994)]{vicente1994bilevel}
+Luis~N Vicente and Paul~H Calamai.
+\newblock Bilevel and multilevel programming: A bibliography review.
+\newblock \emph{Journal of Global optimization}, 5\penalty0 (3):\penalty0
+  291--306, 1994.
+
+\bibitem[Vicol et~al.(2021)Vicol, Lorraine, Duvenaud, and
+  Grosse]{vicol2021implicit}
+Paul Vicol, Jonathan Lorraine, David Duvenaud, and Roger Grosse.
+\newblock Implicit regularization in overparameterized bilevel optimization.
+\newblock In \emph{ICML 2021 Beyond First Order Methods Workshop}, 2021.
+
+\bibitem[Vicol et~al.(2022)Vicol, Lorraine, Pedregosa, Duvenaud, and
+  Grosse]{vicol2022implicitbias}
+Paul Vicol, Jonathan~P Lorraine, Fabian Pedregosa, David Duvenaud, and Roger~B
+  Grosse.
+\newblock On implicit bias in overparameterized bilevel optimization.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pages 22234--22259. PMLR, 2022.
+
+\bibitem[Xia et~al.(2024)Xia, Malladi, Gururangan, Arora, and
+  Chen]{xia2024less}
+Mengzhou Xia, Sadhika Malladi, Suchin Gururangan, Sanjeev Arora, and Danqi
+  Chen.
+\newblock {LESS}: Selecting influential data for targeted instruction tuning.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pages 54104--54132. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/xia24c.html}.
+
+\bibitem[Xiao et~al.(2023)Xiao, Lu, and Chen]{xiao2023generalized}
+Quan Xiao, Songtao Lu, and Tianyi Chen.
+\newblock A generalized alternating method for bilevel optimization under the
+  polyak-{\l}ojasiewicz condition.
+\newblock \emph{arXiv preprint arXiv:2306.02422}, 2023.
+
+\bibitem[Ye and Ye(1997)]{ye1997necessary}
+Jane~J Ye and XY~Ye.
+\newblock Necessary optimality conditions for optimization problems with
+  variational inequality constraints.
+\newblock \emph{Mathematics of Operations Research}, 22\penalty0 (4):\penalty0
+  977--997, 1997.
+
+\bibitem[Ye and Zhu(2010)]{ye2010new}
+Jane~J Ye and Daoli Zhu.
+\newblock New necessary optimality conditions for bilevel programs by combining
+  the mpec and value function approaches.
+\newblock \emph{SIAM Journal on Optimization}, 20\penalty0 (4):\penalty0
+  1885--1905, 2010.
+
+\bibitem[Ye and Zhu(1995)]{ye1995optimality}
+Jane~J Ye and DL~Zhu.
+\newblock Optimality conditions for bilevel programming problems.
+\newblock \emph{Optimization}, 33\penalty0 (1):\penalty0 9--27, 1995.
+
+\bibitem[Ye et~al.(1997)Ye, Zhu, and Zhu]{ye1997exact}
+JJ~Ye, DL~Zhu, and Qiji~Jim Zhu.
+\newblock Exact penalization and necessary optimality conditions for
+  generalized bilevel programming problems.
+\newblock \emph{SIAM Journal on optimization}, 7\penalty0 (2):\penalty0
+  481--507, 1997.
+
+\bibitem[Zemkoho and Zhou(2021)]{zemkoho2021comparison}
+Alain~B Zemkoho and Shenglong Zhou.
+\newblock Theoretical and numerical comparison of the karush--kuhn--tucker and
+  value function reformulations in bilevel optimization.
+\newblock \emph{Computational Optimization and Applications}, 78\penalty0
+  (2):\penalty0 625--674, 2021.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{zheng2023judging}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and chatbot arena.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html}.
+
+\end{thebibliography}

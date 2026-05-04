@@ -1,0 +1,108 @@
+\section{Convergence Analysis of HG-MS}\label{sec:theory}
+
+% \textcolor{red}{move this paragraph to appendix}
+% \Cref{prop:outer-inexact} first reduces convergence to controlling the hyper-gradient error \( e_t:=\widehat h_t-\nabla F(\theta_t)\).
+% The main error bound is \Cref{thm:main-et2-bound}. Its proof combines two appendix ingredients:
+% \Cref{thm:et2-bound} is the stability estimate, which bounds \(\mathbb E\|e_t\|^2\) in terms of the selected-point error
+% \(\|\tilde x_t-x^\star(\theta_t)\|\), the CG residual, the ridge bias, and an off-tube moment; and
+% \Cref{thm:selection-error-bound} is the selection estimate, which bounds the Best-of-\(N\) error
+% \(\mathbb E\|\tilde x_t-x^\star(\theta_t)\|^2\).
+% Substituting the latter into the former gives \Cref{thm:main-et2-bound}, and the parameter choices in
+% Appendix~\ref{append:param-tuning} yields the conservative oracle-complexity paragraph below.
+% We state the selection rates for \(\dimk=\dim(\calS(\theta))\ge1\); when \(\dimk=0\), the lower-level solution set is
+% singleton and the \BoN minima-selection term disappears.
+
+
+
+\paragraph{Additional regularity assumptions.}
+In Appendix~\ref{append:regularity-assumption}, we collect the additional regularity assumptions that are needed for the convergence proof and explain their specific roles.
+% For the convergence proof, we need additional regularity assumptions beyond \Cref{ass:plcirc,ass:unique_min}. We collect them in Appendix~\ref{append:regularity-assumption}, 
+
+% \textcolor{red}{move this paragraph to appendix}
+% \Cref{ass:curvature_g} gives uniform third-derivative control of \(g(\theta,\cdot)\)
+% near \(\calS(\theta)\); it is used to obtain a quantitative tube radius \(r(\gamma)\) and the curvature/volume control
+% needed in the selection analysis. \Cref{assum_sample_comp} collects global smoothness, polynomial-growth, and coercive
+% quadratic-growth conditions; these ensure that the Gibbs measures are well-defined, give tube-tail and off-tube moment
+% bounds for ULA/Gibbs candidates, and keep the hyper-gradient stability constants finite. Finally,
+% \Cref{prop:uniform-riem-nondeg} gives a uniform restricted-curvature constant for the problem on \(\calS(\theta)\);
+% it is used only in the selection-error proof to convert a small validation-value gap on the manifold into a small distance
+% to \(x^\star(\theta)\).
+
+\textbf{Outer-loop guarantee.}
+This section analyzes \textsc{HG-MS} as an inexact projected-gradient method on the hyper-objective \(F\).
+Recall the hyper-gradient estimates $\widehat h_t$ in \eqref{eq:003}, and define the
+hyper-gradient error and the projected gradient mapping as $e_t:=\widehat h_t-\nabla F(\theta_t)$ and $\mathcal G_{\Theta}(\theta,\nabla F(\theta);\alpha)
+:=\alpha^{-1}\big(\theta-\mathrm{Proj}_{\Theta}(\theta-\alpha\nabla F(\theta))\big)$.
+Under \Cref{ass:plcirc,ass:unique_min}, \Cref{prop:F-smooth} gives the required global smoothness of \(F\) on \(\Theta\).
+The following inexact projected-gradient bound is standard when $F$ is uniformly smooth; we state it for completeness
+\citep[e.g.,][]{ghadimi2016mini,nesterov2003introductory}.
+\begin{proposition}[Convergence to near-stationarity with inexact hyper-gradients]\label{prop:outer-inexact}
+Suppose that $F$ is $L_F$-smooth on $\Theta$.
+Let $F_\star:=\inf_{\theta\in\Theta}F(\theta)>-\infty$.
+Initialize $\theta_0\in\Theta$ and run the projected update
+$\theta_{t+1}=\mathrm{Proj}_{\Theta}(\theta_t-\alpha \widehat h_t)$ with a constant
+stepsize $\alpha\le 1/L_F$ (last line of \Cref{alg:hg-minsel-lmc}).
+We have
+\begin{align}
+\forall\ T \geq 1, \quad \frac{1}{T}\sum_{t=0}^{T-1}\mathbb E\big[\|\mathcal G_{\Theta}(\theta_t,\nabla F(\theta_t);\alpha)\|^2\big]\le
+\frac{8\,(F(\theta_0)-F_\star)}{\alpha T}+ \frac{10}{T}\sum_{t=0}^{T-1}\mathbb E\big[\|e_t\|^2\big].
+\label{eq:outer-inexact}
+\end{align}
+\end{proposition}
+% \noindent The proof is given in \Cref{append:outer-proof}. 
+% Thus, in the smooth regime, all approximation effects from \textsc{HG-MS} enter through \(\mathbb E\|e_t\|^2\), which we bound next.
+
+% \subsection
+
+\textbf{Hyper-gradient error bound.}
+% \label{subsec:bound-et}
+We now bound the error term \(\mathbb E\|e_t\|^2\).
+{\color{blue}
+In this subsection, \(\textsc{CandidateGen}\) in \Cref{alg:hg-minsel-lmc} is instantiated by \(N\) independent finite-step
+ULA chains targeting \(\gibbs_{\theta_t}^\lambda\); for this ULA/Gibbs instantiation, write
+\(\tilde x_t:=\hat{x}_N^\lambda(\theta_t)\) for the hard-selected lower-level point.
+}
+The proof has two technical parts, both deferred to Appendix~\ref{append:hg-stability} and Appendix~\ref{append:selection-error}: \Cref{thm:et2-bound} controls the
+hyper-gradient error for a selected point near \(\calS(\theta_t)\), with a clipped off-tube bound; \Cref{thm:selection-error-bound}
+controls the Best-of-\(N\) selection error.
+Combining these two ingredients gives the following parameter-level bound.
+
+\begin{theorem}[Hyper-gradient error bound]\label{thm:main-et2-bound}
+Let \Cref{ass:plcirc,ass:curvature_g,assum_sample_comp,ass:unique_min} hold. Suppose \(\dimk\ge1\), \(0<\lambda\le\lambda_0\), \(\lambda\log(1+N)\le1\), \(0<\gamma\le1\), and \(\varepsilon_{\mathrm R}\le1\), where
+\(\lambda_0\) is the low-temperature threshold from \Cref{thm:selection-error-bound}.
+Choose the clipping radius \(R_v\) so that \(R_v\ge (2/\gamma)(L_{f,1}+\eta_t)\). Then, uniformly over \(t\),
+\[
+\mathbb E\|e_t\|^2
+=
+\mathcal{O}\!\left(
+\frac{\sqrt{\lambda\log(1+N)}+N^{-1/\dimk}+\sqrt{N\,C_{\mathrm{PI}}}\,\varepsilon_{\mathrm R}+\eta_t^2}{\gamma^2}
+\ +\ \gamma^2
+\ +\ \mathsf{OT}_{\gamma,\lambda,N,R_v}
+\right),
+\]
+where \(\mathsf{OT}_{\gamma,\lambda,N,R_v}\) is the exponentially small off-tube term displayed in the complete bound
+\eqref{eq:app-et2-bigO}.
+{\color{blue}Here \(N\) is the number of parallel ULA candidates in this analyzed instantiation,} and \(\varepsilon_{\mathrm R}\) denotes a uniform square-root R\'enyi tolerance:
+\(\max_i R_2(\nu_{t,i}\|\gibbs_{\theta_t}^\lambda)\le \varepsilon_{\mathrm R}^2\), where \(\nu_{t,i}\) is the conditional law of the \(i\)-th candidate.
+The hidden constant in the full bound depends only on problem-data constants, not on
+\((N,\lambda,\varepsilon_{\mathrm R},\gamma,\eta_t,R_v)\) or \(t\). The proof is given in Appendix~\ref{append:param-tuning}.
+\end{theorem}
+
+\textbf{Oracle-complexity consequence.}
+Combining \Cref{prop:outer-inexact,thm:main-et2-bound}, if the sampling, finite-candidate selection, ridge, and linear-solve
+errors are tuned so that \(\sup_t\mathbb E\|e_t\|^2=\mathcal{O}(\varepsilon^2)\), then the ULA/Gibbs instantiation of
+\textsc{HG-MS} reaches an \(\varepsilon\)-stationary point of \(F\) after
+\(T=\mathcal{O}\!\left(L_F(F(\theta_0)-F_\star)/\varepsilon^2\right)\) outer iterations.
+Appendix~\ref{append:param-tuning} gives one explicit conservative tuning: initialize every ULA chain from the
+\(\lambda\)-scaled Gaussian warm start in \Cref{lem:gaussian-init-r3}, set
+\(N=\lceil\varepsilon^{-4\dimk}\rceil\), \(\lambda=\varepsilon^8/\log(1+N)\),
+\(\varepsilon_{\mathrm R}=\varepsilon^{4+2\dimk}\), \(\gamma=\varepsilon\), and \(\eta_t=\varepsilon^2\), and choose the
+ULA length \(K\) to reach this R\'enyi tolerance. This yields a polynomial, conservative total oracle bound
+\(T(NK+N+\#\mathrm{HVP})=\widetilde{\mathcal{O}}(\varepsilon^{-42-8\dimk})\).
+The exponent is not optimized; the bound is meant to certify end-to-end polynomial complexity for the analyzed
+ULA/Gibbs instantiation under the stated sampling assumptions.
+
+\begin{remark}[{On the \texorpdfstring{$\dimk$}{k}-dependence}]\label{rem:k-dependence}
+The intrinsic dimension enters through the minima-selection subproblem, most visibly via the \(N^{-1/\dimk}\) approximation term in \Cref{thm:main-et2-bound}.
+This matches the worst-case intuition that optimizing over a \(\dimk\)-dimensional nonconvex minimizer manifold can reduce to \(\dimk\)-dimensional global optimization and exhibit \(\Omega(\varepsilon^{-\dimk})\)-type hardness \citep[Rem.~1.1]{masiha2025superquantile}.
+\end{remark}

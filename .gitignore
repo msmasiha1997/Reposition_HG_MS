@@ -1,0 +1,17 @@
+.DS_Store
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Local build output (keep figure PDFs; ignore the compiled paper PDF)
+example_paper.pdf
+
+# Local/container tooling
+texlive.sif
